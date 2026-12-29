@@ -77,10 +77,8 @@ describe('stubs', () => {
     expect(response.json().error.code).toBe('NOT_IMPLEMENTED');
   });
 
-  it('impide arrancar en producción salvo habilitación explícita', () => {
-    app = createServiceApp(config({ NODE_ENV: 'production' }));
+  it('impide arrancar cuando los stubs no están habilitados', () => {
+    app = createServiceApp({ ...config(), allowPendingRoutes: false });
     expect(() => registerPending(app, info, ['GET /x'])).toThrow(/pendientes/);
-    const allowed = createServiceApp(config({ NODE_ENV: 'production', ALLOW_PENDING_ROUTES: 'true' }));
-    expect(() => registerPending(allowed, info, ['GET /x'])).not.toThrow();
   });
 });

@@ -1,7 +1,11 @@
 export * from './app.js';
+export * from './broker.js';
 export * from './config.js';
 export * from './errors.js';
-export type { ReadinessCheck } from './health.js';
+export type { ReadinessCheck, ReadinessOptions } from './health.js';
+export { isPeerAllowed } from './internal-access.js';
 export * from './openapi.js';
+export * from './outbox.js';
 export * from './pending.js';
 export * from './runtime.js';
+export * from './tls.js';

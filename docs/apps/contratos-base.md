@@ -5,7 +5,7 @@ Hito J0. Reproduce las secciones de arquitectura, tipos, rutas y eventos de la g
 | Contrato | Implementación |
 |---|---|
 | Tipos, estados, paginación, `ApiResult`, `Actor` | `packages/contracts/src/common.ts` |
-| Sobre y payload de eventos | `packages/contracts/src/events.ts` |
+| Sobre y payload de eventos | `packages/contracts/src/events.ts` (JSON Schema: `packages/contracts/schemas/event-envelope.schema.json`) |
 | Fragmentos por dominio | `packages/contracts/src/{identity,messaging,audit}.ts` y `packages/contracts/src/commercial/*.ts` |
 | IDs y roles comunes para seeds | `packages/contracts/src/demo-fixtures.ts` |
 | Rutas y su estado | `services/*/openapi.yaml`, `services/commercial/openapi/*.yaml`; `npm run check:pending` lista los stubs |

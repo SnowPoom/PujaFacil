@@ -10,9 +10,9 @@ const env = {
   LOG_LEVEL: 'silent',
   AUDIT_DATABASE_URL: 'postgresql://unused:unused@127.0.0.1:1/unused?connect_timeout=1',
 };
-const build = (extra: Record<string, string> = {}) => {
-  const config = loadServiceConfig('audit', { ...env, ...extra });
-  return buildApp({ config, database: createDatabase(config.databaseUrl) });
+const build = () => {
+  const config = loadServiceConfig('audit', env);
+  return buildApp({ config, database: createDatabase(config.databaseUrl), broker: null });
 };
 
 describe('servicio audit', () => {
@@ -42,6 +42,8 @@ describe('servicio audit', () => {
   it('responde 501 en las rutas pendientes y no las admite en producción', async () => {
     const response = await app.inject({ method: 'GET', url: '/api/audit/events' });
     expect(response.statusCode).toBe(501);
-    await expect(build({ NODE_ENV: 'production' })).rejects.toThrow(/pendientes/);
+    const config = { ...loadServiceConfig('audit', env), allowPendingRoutes: false };
+    const database = createDatabase(config.databaseUrl);
+    await expect(buildApp({ config, database, broker: null })).rejects.toThrow(/pendientes/);
   });
 });

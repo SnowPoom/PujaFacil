@@ -1,0 +1,93 @@
+# Rutas públicas exactas. /internal, /metrics, /health y /ready no se enrutan a ningún servicio.
+{{ $host := env "PUBLIC_HOST" }}
+http:
+  routers:
+    identity-register:
+      rule: 'Host(`{{ $host }}`) && Path(`/api/identity/auth/register`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-auth, body-upload]
+      service: identity
+      tls: {}
+    identity-auth:
+      rule: 'Host(`{{ $host }}`) && PathRegexp(`^/api/identity/auth/(login|mfa/verify|forgot|reset|verify-email|resend-verification)$`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-auth, body-json]
+      service: identity
+      tls: {}
+    identity:
+      rule: 'Host(`{{ $host }}`) && PathPrefix(`/api/identity/`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-api, body-json]
+      service: identity
+      tls: {}
+    commercial-files:
+      rule: 'Host(`{{ $host }}`) && PathRegexp(`^/api/commercial/(files/[^/]+|articles/[^/]+/files(/[^/]+)?)$`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-files, body-upload]
+      service: commercial
+      tls: {}
+    commercial:
+      rule: 'Host(`{{ $host }}`) && PathPrefix(`/api/commercial/`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-api, body-json]
+      service: commercial
+      tls: {}
+    messaging:
+      rule: 'Host(`{{ $host }}`) && PathPrefix(`/api/messaging/`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-api, body-json]
+      service: messaging
+      tls: {}
+    websocket:
+      rule: 'Host(`{{ $host }}`) && Path(`/ws`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-ws]
+      service: messaging
+      tls: {}
+    audit:
+      rule: 'Host(`{{ $host }}`) && PathPrefix(`/api/audit/`)'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-api, body-json]
+      service: audit
+      tls: {}
+    # OIDC necesita que el navegador llegue al realm. La consola de administración no se publica.
+    keycloak:
+      rule: 'Host(`{{ $host }}`) && (PathPrefix(`/auth/realms/pujafacil/`) || PathPrefix(`/auth/resources/`))'
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-api, body-json]
+      service: keycloak
+      tls: {}
+    # Prioridad mínima: solo recibe lo que no reclama ninguna API.
+    spa:
+      rule: 'Host(`{{ $host }}`)'
+      priority: 1
+      entryPoints: [websecure]
+      middlewares: [security-headers, rate-static, body-json]
+      service: web
+      tls: {}
+
+  services:
+{{ range $name, $url := dict "identity" "https://identity:4101" "commercial" "https://commercial:4102" "messaging" "https://messaging:4103" "audit" "https://audit:4104" "web" "https://web:8443" "keycloak" "https://keycloak:8443" }}
+    {{ $name }}:
+      loadBalancer:
+        serversTransport: internal
+        servers:
+          - url: '{{ $url }}'
+{{ end }}
+
+  # TLS mutuo hacia los destinos: se verifica su certificado y se presenta el del gateway.
+  serversTransports:
+    internal:
+      rootCAs: [/tls/ca.crt]
+      certificates:
+        - certFile: /tls/tls.crt
+          keyFile: /tls/tls.key
+
+tls:
+  certificates:
+    - certFile: /tls/public.crt
+      keyFile: /tls/public.key
+  options:
+    default:
+      minVersion: VersionTLS12
+      sniStrict: true

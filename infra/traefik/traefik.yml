@@ -1,0 +1,50 @@
+# Configuración estática. Proveedor de archivos: el gateway no necesita acceso al socket de Docker.
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+  # Rechaza variantes como X_Forwarded_For, que permitirían suplantar cabeceras que fija el gateway.
+  aliasHeadersStrategy: reject
+
+entryPoints:
+  web:
+    address: ':80'
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    address: ':443'
+    transport:
+      respondingTimeouts:
+        readTimeout: 60s
+        idleTimeout: 180s
+  # Solo para el healthcheck, dentro del contenedor.
+  ping:
+    address: '127.0.0.1:8082'
+
+ping:
+  entryPoint: ping
+
+providers:
+  file:
+    directory: /etc/traefik/dynamic
+    watch: false
+
+log:
+  level: INFO
+  format: json
+
+# Sin cabeceras: Authorization, Cookie y Sec-WebSocket-Protocol (que transporta el JWT) nunca se registran.
+# La ruta también se omite porque incluye query strings; los servicios registran la ruta templada.
+accessLog:
+  format: json
+  fields:
+    defaultMode: keep
+    names:
+      RequestPath: drop
+      RequestLine: drop
+      ClientUsername: drop
+    headers:
+      defaultMode: drop

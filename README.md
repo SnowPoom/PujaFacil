@@ -8,7 +8,7 @@ En el segundo bimestre (2B) la aplicación pasa de un monolito a una **SPA Svelt
 
 ## Estado actual
 
-Base del proyecto (hito J0, 29/12/2026). Los contratos, servicios, rutas y pantallas existen como **stubs**: las APIs pendientes responden `501` y las pantallas indican responsable e hito. Aún no hay funcionalidad de negocio en el 2B. La lista exacta se obtiene con `npm run check:pending`.
+Base del proyecto (hitos J0 y J1, 29/12/2026): esqueleto, contratos, infraestructura local y ayudas comunes. Los contratos, servicios, rutas y pantallas existen como **stubs**: las APIs pendientes responden `501` y las pantallas indican responsable e hito. Aún no hay funcionalidad de negocio en el 2B. La lista exacta se obtiene con `npm run check:pending`.
 
 ## Arquitectura
 
@@ -20,7 +20,7 @@ Base del proyecto (hito J0, 29/12/2026). Los contratos, servicios, rutas y panta
 | Messaging | Chat, presencia, avisos y correo | `@pf/messaging` |
 | Audit | Eventos, firmas y alertas | `@pf/audit` |
 | Contratos | Tipos, esquemas Zod y eventos | `@pf/contracts` |
-| Servidor común | Configuración, errores, salud y OpenAPI | `@pf/server` |
+| Servidor común | Configuración, errores, salud, métricas, broker, outbox y OpenAPI | `@pf/server` |
 
 Cada servicio consulta solo su base; entre servicios se usan REST interno y eventos. Los nombres de rutas, estados y eventos están en [contratos base](docs/apps/contratos-base.md).
 
@@ -38,6 +38,25 @@ npm ci
 
 `npm ci` también genera los cuatro clientes Prisma y compila los paquetes compartidos.
 
+## Entorno completo con Docker Compose
+
+```bash
+npm run env:init              # crea .env con secretos aleatorios; no sobrescribe uno existente
+docker compose up --build -d  # crea certificados, bases, roles y colas; migra y levanta todo
+npm run smoke:compose         # comprueba el resultado
+```
+
+Abre `https://localhost`. El certificado lo emite una CA local: `npm run tls:export` la copia a `.local/tls/ca.crt` para importarla en el navegador, o acepta la advertencia. No hay que crear ninguna base a mano.
+
+- La primera construcción descarga varias imágenes; reserva unos 8 GB de disco y cierra aplicaciones pesadas si el equipo tiene 8 GB de RAM.
+- El primer arranque de Keycloak puede tardar un par de minutos; `smoke:compose` lo espera.
+- `docker compose down` detiene el entorno y **conserva** los datos. `down -v` los borra: no lo uses sobre volúmenes compartidos.
+- Si Windows indica que el puerto 80 no está disponible, pon `HTTP_PORT=8080` en `.env`; la aplicación sigue en `https://localhost`.
+- `DEMO_SEED=true` en `.env` carga los datos ficticios de cada servicio después de migrar.
+- Swagger: `https://localhost/api/<servicio>/docs`.
+
+Redes, roles, límites del gateway, colas y desarrollo parcial: [infra/README.md](infra/README.md).
+
 ## Comandos
 
 | Comando (desde la raíz) | Qué hace |
@@ -48,6 +67,9 @@ npm ci
 | `npm run build:packages` | Recompila `contracts` y `server`; ejecútalo al modificarlos |
 | `npm run lint` | ESLint y comprobación de tipos |
 | `npm test` | Pruebas unitarias de todos los workspaces |
+| `npm run test:stack:up` / `down` | Levanta o elimina PostgreSQL y RabbitMQ desechables para integración |
+| `npm run test:integration` | Pruebas con BD y broker reales; por servicio con `--workspace=@pf/<servicio>` |
+| `npm run db:migration --workspace=@pf/<servicio> -- <nombre>` | Genera el SQL de una migración |
 | `npm run check:pending` | Lista los stubs; con `-- --release` falla si queda alguno |
 | `npm run check:tracked` | Falla si hay entornos reales, claves o archivos privados por versionar |
 
@@ -58,7 +80,10 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 - [Contratos base: arquitectura, tipos, rutas y eventos](docs/apps/contratos-base.md)
 - [Referencia histórica del monolito](docs/architecture/monolito-referencia.md)
 - [C4 de componentes](docs/architecture/arquitectura-microservicios-componentes.png)
+- [Infraestructura local](infra/README.md)
+- [Uso de @pf/server: eventos, outbox y salud](packages/server/README.md)
 - [Recursos de despliegue](docs/architecture/recursos-despliegue.md)
+- [Pendientes de administración](docs/apps/pendientes-administracion.md)
 
 ## Equipo
 
@@ -74,6 +99,6 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 
 | Integrante | Herramienta | Propósito |
 |---|---|---|
-| Jonathan | Claude Code | Generación del esqueleto 2B, configuración y pruebas de J0 a partir de la guía del equipo; el resultado requiere revisión humana antes de publicarse |
+| Jonathan | Claude Code | Generación del esqueleto 2B, configuración y pruebas de J0 y J1 a partir de la guía del equipo; el resultado requiere revisión humana antes de publicarse |
 
 Cada integrante añade su línea con el uso real. El uso declarado en el 1B consta en el README histórico.

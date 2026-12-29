@@ -1,15 +1,20 @@
 import { randomUUID } from 'node:crypto';
-import Fastify, { LogController, type FastifyInstance } from 'fastify';
+import type { Registry } from '@prometheus-io/client';
+import Fastify, { LogController, type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import type { ServiceConfig } from './config.js';
 import { registerErrorHandling } from './errors.js';
-import { registerHealth, type ReadinessCheck } from './health.js';
+import { type ReadinessCheck, type ReadinessOptions, registerHealth } from './health.js';
+import { registerInternalAccess } from './internal-access.js';
+import { createMetricsRegistry, registerObservability } from './observability.js';
+import { loadTlsMaterial, serverTlsOptions } from './tls.js';
 
 /** Contexto común de cada servicio, disponible como `app.pf`. */
 export interface ServiceContext {
   config: ServiceConfig;
   /** Rutas registradas como `MÉTODO /ruta/:param`; permite contrastarlas con OpenAPI. */
   routes: Set<string>;
-  addReadinessCheck(name: string, check: ReadinessCheck): void;
+  metrics: Registry;
+  addReadinessCheck(name: string, check: ReadinessCheck, options?: ReadinessOptions): void;
 }
 
 declare module 'fastify' {
@@ -27,20 +32,27 @@ export function correlationIdFrom(header: string | string[] | undefined): string
 
 /** Crea la instancia Fastify base. Cada servicio registra después, de forma explícita, sus módulos. */
 export function createServiceApp(config: ServiceConfig): FastifyInstance {
-  const checks = new Map<string, ReadinessCheck>();
+  const checks = new Map<string, { check: ReadinessCheck; critical: boolean }>();
   const routes = new Set<string>();
 
-  const app = Fastify({
+  const options = {
+    // X-Forwarded-* solo es fiable con TLS mutuo, donde el par inmediato es el gateway u otro servicio propio.
+    trustProxy: config.tlsDirectory ? (_address: string, hop: number) => hop === 0 : false,
     logger: { level: config.logLevel, base: { service: config.service } },
     genReqId: (request) => correlationIdFrom(request.headers['x-request-id']),
     // El log automático incluye la URL con query (códigos OIDC, tokens); se registra la ruta templada en su lugar.
     logController: new LogController({ disableRequestLogging: true, requestIdLogLabel: 'correlationId' }),
-  });
+  } satisfies FastifyServerOptions;
+  // El tipo de servidor (http o https) no interesa a los módulos: todos reciben la misma interfaz.
+  const app = config.tlsDirectory
+    ? (Fastify({ ...options, https: serverTlsOptions(loadTlsMaterial(config.tlsDirectory)) }) as unknown as FastifyInstance)
+    : Fastify(options);
 
   app.decorate('pf', {
     config,
     routes,
-    addReadinessCheck: (name, check) => checks.set(name, check),
+    metrics: createMetricsRegistry(config.service),
+    addReadinessCheck: (name, check, { critical = true } = {}) => checks.set(name, { check, critical }),
   } satisfies ServiceContext);
 
   app.addHook('onRoute', (route) => {
@@ -51,14 +63,9 @@ export function createServiceApp(config: ServiceConfig): FastifyInstance {
   app.addHook('onRequest', async (request, reply) => {
     reply.header('x-request-id', request.id);
   });
-  app.addHook('onResponse', async (request, reply) => {
-    request.log.info(
-      { method: request.method, route: request.routeOptions.url ?? 'unmatched', status: reply.statusCode },
-      'request',
-    );
-  });
-
+  registerInternalAccess(app);
   registerErrorHandling(app);
+  registerObservability(app);
   registerHealth(app, checks);
   return app;
 }
