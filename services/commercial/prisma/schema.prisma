@@ -1,0 +1,29 @@
+// Base de datos exclusiva de Commercial. Propietario del esquema: Antony.
+// Los identificadores de otros servicios son referencias opacas: no se crean FK ni consultas cruzadas.
+generator client {
+  provider = "prisma-client-js"
+  // Salida propia: con la ubicación por defecto los cuatro clientes se sobrescribirían en node_modules.
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("COMMERCIAL_DATABASE_URL")
+}
+
+/// Tabla técnica que usa @pf/server (outbox). El evento se inserta en la misma transacción que el cambio.
+model OutboxEvent {
+  /// Es también el eventId del sobre publicado.
+  id               String    @id @db.Uuid
+  type             String
+  aggregateId      String
+  aggregateVersion Int       @default(0)
+  payload          Json
+  correlationId    String
+  occurredAt       DateTime  @db.Timestamptz(3)
+  publishedAt      DateTime? @db.Timestamptz(3)
+  attempts         Int       @default(0)
+  nextAttemptAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([publishedAt, nextAttemptAt])
+}

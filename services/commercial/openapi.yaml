@@ -1,0 +1,19 @@
+openapi: 3.1.0
+info:
+  title: PujaFácil · Commercial
+  version: 2.0.0
+  description: Expedientes, subastas, pujas, órdenes y entregas. Rutas públicas a través del gateway; las internas no se documentan aquí.
+servers:
+  - url: /
+# Antony integra el documento; cada fragmento lo edita solo su propietario.
+x-fragments:
+  - openapi/articles.yaml
+  - openapi/files.yaml
+  - openapi/reviews.yaml
+  - openapi/auctions.yaml
+  - openapi/bids.yaml
+  - openapi/orders.yaml
+  - openapi/payments.yaml
+  - openapi/fulfillment.yaml
+  - openapi/reports.yaml
+paths: {}

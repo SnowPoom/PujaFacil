@@ -1,0 +1,33 @@
+# Fragmento OpenAPI: files. Propietario: Christian.
+paths:
+  /api/commercial/articles/{id}/files:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [files]
+      summary: Subir foto o certificado (multipart)
+      x-owner: Christian
+      x-milestone: C5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/articles/{id}/files/{fileId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - { name: fileId, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    delete:
+      tags: [files]
+      summary: Eliminar archivo
+      x-owner: Christian
+      x-milestone: C5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/files/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [files]
+      summary: Descargar archivo autorizado
+      x-owner: Christian
+      x-milestone: C5
+      responses:
+        '501': { description: Pendiente de implementación }

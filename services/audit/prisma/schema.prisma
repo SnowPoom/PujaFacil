@@ -1,0 +1,18 @@
+// Base de datos exclusiva de Audit. Propietario del esquema: Jonathan.
+// Los identificadores de otros servicios son referencias opacas: no se crean FK ni consultas cruzadas.
+generator client {
+  provider = "prisma-client-js"
+  // Salida propia: con la ubicación por defecto los cuatro clientes se sobrescribirían en node_modules.
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("AUDIT_DATABASE_URL")
+}
+
+/// Tabla técnica de deduplicación: se inserta en la misma transacción que el efecto del evento.
+model ProcessedEvent {
+  eventId     String   @id @db.Uuid
+  processedAt DateTime @default(now()) @db.Timestamptz(3)
+}

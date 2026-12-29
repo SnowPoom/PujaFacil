@@ -1,0 +1,30 @@
+# Fragmento OpenAPI: payments. Propietario: Kevin.
+paths:
+  /api/commercial/orders/{id}/checkout:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [payments]
+      summary: Iniciar pago alojado
+      x-owner: Kevin
+      x-milestone: K4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/orders/{id}/refund:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [payments]
+      summary: Solicitar reembolso
+      x-owner: Kevin
+      x-milestone: K4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/payments/webhook/kushki:
+    post:
+      tags: [payments]
+      summary: Confirmación del proveedor
+      x-owner: Kevin
+      x-milestone: K4
+      responses:
+        '501': { description: Pendiente de implementación }

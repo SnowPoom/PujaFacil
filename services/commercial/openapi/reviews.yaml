@@ -1,0 +1,47 @@
+# Fragmento OpenAPI: reviews. Propietario: Antony.
+paths:
+  /api/commercial/reviews:
+    post:
+      tags: [reviews]
+      summary: Asignar verificador
+      x-owner: Antony
+      x-milestone: A2
+      responses:
+        '501': { description: Pendiente de implementación }
+    get:
+      tags: [reviews]
+      summary: Listar revisiones
+      x-owner: Antony
+      x-milestone: A2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/reviews/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [reviews]
+      summary: Consultar expediente
+      x-owner: Antony
+      x-milestone: A2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/reviews/{id}/decision:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [reviews]
+      summary: Registrar decisión
+      x-owner: Antony
+      x-milestone: A2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/articles/{id}/reviews:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [reviews]
+      summary: Historial de revisiones
+      x-owner: Antony
+      x-milestone: A2
+      responses:
+        '501': { description: Pendiente de implementación }

@@ -1,0 +1,38 @@
+# Fragmento OpenAPI: orders. Propietario: Antony.
+paths:
+  /api/commercial/orders:
+    get:
+      tags: [orders]
+      summary: Órdenes propias
+      x-owner: Antony
+      x-milestone: A4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/orders/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [orders]
+      summary: Detalle de orden
+      x-owner: Antony
+      x-milestone: A4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/admin/orders:
+    get:
+      tags: [orders]
+      summary: Gestión de órdenes
+      x-owner: Antony
+      x-milestone: A4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/orders/{id}/actions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [orders]
+      summary: Anular adjudicación o resubastar
+      x-owner: Antony
+      x-milestone: A4
+      responses:
+        '501': { description: Pendiente de implementación }

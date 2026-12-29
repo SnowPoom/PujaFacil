@@ -1,49 +1,44 @@
 {
   "name": "pujafacil",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "scripts": {
-    "dev": "tsx watch server.ts",
-    "build": "prisma generate && next build --webpack",
-    "start": "tsx server.ts",
-    "lint": "eslint .",
-    "test": "vitest run",
-    "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed.ts"
+  "description": "PujaFácil 2B: SPA Svelte y cuatro servicios Fastify",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
   },
-  "dependencies": {
-    "@prisma/client": "^6.19.0",
-    "bcryptjs": "^3.0.3",
-    "cookie": "^2.0.2",
-    "file-type": "^22.3.0",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "sharp": "^0.35.5",
-    "socket.io": "^4.8.4",
-    "socket.io-client": "^4.8.4",
-    "zod": "^4.6.7"
+  "workspaces": [
+    "packages/contracts",
+    "packages/server",
+    "services/identity",
+    "services/commercial",
+    "services/messaging",
+    "services/audit",
+    "apps/web"
+  ],
+  "scripts": {
+    "prepare": "npm run generate && npm run build:packages",
+    "generate": "npm run generate --workspaces --if-present",
+    "build:packages": "npm run build --workspace=@pf/contracts --workspace=@pf/server",
+    "build": "npm run generate && npm run build --workspaces",
+    "lint": "eslint . && npm run typecheck --workspaces",
+    "test": "npm run build:packages && npm run test --workspaces",
+    "check:pending": "node scripts/check-pending.mjs",
+    "check:tracked": "node scripts/check-tracked-files.mjs"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/cookie": "^0.6.0",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "prisma": "^6.19.0",
-    "tailwindcss": "4.3.3",
-    "tsx": "^4.23.15",
-    "typescript": "^5",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.15.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.79.0"
   },
   "allowScripts": {
-    "@prisma/client@6.19.0": true,
-    "prisma@6.19.0": true,
-    "@prisma/engines@6.19.0": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "prisma@6.19.3": true,
+    "argon2@0.45.3": true,
     "esbuild@0.28.2": true
   }
 }

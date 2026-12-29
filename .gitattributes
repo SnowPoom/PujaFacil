@@ -1,0 +1,5 @@
+# Los scripts y archivos montados en contenedores Linux exigen LF aunque el checkout sea en Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "types": [
+      "node",
+      "svelte",
+      "vite/client"
+    ],
+    "noUnusedParameters": true
+  },
+  "include": [
+    "src",
+    "tests",
+    "*.config.ts"
+  ]
+}

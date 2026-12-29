@@ -1,0 +1,69 @@
+# Fragmento OpenAPI: articles. Propietario: Leonel.
+paths:
+  /api/commercial/articles:
+    get:
+      tags: [articles]
+      summary: Listar artículos propios
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+    post:
+      tags: [articles]
+      summary: Crear artículo
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/articles/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [articles]
+      summary: Consultar artículo propio
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+    patch:
+      tags: [articles]
+      summary: Modificar artículo
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+    delete:
+      tags: [articles]
+      summary: Eliminar artículo
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/articles/{id}/submit:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [articles]
+      summary: Enviar a revisión
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/public/articles:
+    get:
+      tags: [articles]
+      summary: Catálogo público
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/public/articles/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [articles]
+      summary: Detalle público
+      x-owner: Leonel
+      x-milestone: L2
+      responses:
+        '501': { description: Pendiente de implementación }
