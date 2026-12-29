@@ -1,0 +1,37 @@
+# Fragmento OpenAPI: bids. Propietario: Kevin.
+paths:
+  /api/commercial/auctions/{id}/bids:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [bids]
+      summary: Registrar puja firmada
+      x-owner: Kevin
+      x-milestone: K2
+      responses:
+        '501': { description: Pendiente de implementación }
+    get:
+      tags: [bids]
+      summary: Pujas públicas con alias
+      x-owner: Kevin
+      x-milestone: K2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/my/bids:
+    get:
+      tags: [bids]
+      summary: Ofertas propias
+      x-owner: Kevin
+      x-milestone: K2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/my/bid-operations/{requestId}:
+    parameters:
+      - { name: requestId, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [bids]
+      summary: Comprobante privado de puja
+      x-owner: Kevin
+      x-milestone: K2
+      responses:
+        '501': { description: Pendiente de implementación }

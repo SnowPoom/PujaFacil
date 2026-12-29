@@ -1,0 +1,50 @@
+# Fragmento OpenAPI: fulfillment. Propietario: Antony.
+paths:
+  /api/commercial/deliveries:
+    get:
+      tags: [fulfillment]
+      summary: Listar entregas
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/deliveries/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [fulfillment]
+      summary: Detalle de entrega
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/deliveries/{id}/actions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [fulfillment]
+      summary: Actualizar entrega
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/deliveries/{id}/disputes:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [fulfillment]
+      summary: Abrir disputa
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/disputes/{id}/resolve:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [fulfillment]
+      summary: Resolver disputa
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }

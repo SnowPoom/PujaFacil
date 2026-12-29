@@ -1,0 +1,34 @@
+openapi: 3.1.0
+info:
+  title: PujaFácil · Audit
+  version: 2.0.0
+  description: Eventos, firmas y alertas. Rutas públicas a través del gateway; las internas no se documentan aquí.
+servers:
+  - url: /
+paths:
+  /api/audit/events:
+    get:
+      tags: [events]
+      summary: Consultar eventos de auditoría
+      x-owner: Jonathan
+      x-milestone: J3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/audit/evidence/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [evidence]
+      summary: Verificar evidencia
+      x-owner: Jonathan
+      x-milestone: J3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/audit/alerts:
+    get:
+      tags: [alerts]
+      summary: Consultar alertas
+      x-owner: Jonathan
+      x-milestone: J4
+      responses:
+        '501': { description: Pendiente de implementación }

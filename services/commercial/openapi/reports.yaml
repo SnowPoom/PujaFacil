@@ -1,0 +1,18 @@
+# Fragmento OpenAPI: reports. Propietario: Antony.
+paths:
+  /api/commercial/admin/summary:
+    get:
+      tags: [reports]
+      summary: Resumen administrativo
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/admin/reports:
+    get:
+      tags: [reports]
+      summary: Reportes agregados
+      x-owner: Antony
+      x-milestone: A5
+      responses:
+        '501': { description: Pendiente de implementación }

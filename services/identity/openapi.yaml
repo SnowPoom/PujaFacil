@@ -1,0 +1,211 @@
+openapi: 3.1.0
+info:
+  title: PujaFácil · Identity
+  version: 2.0.0
+  description: Cuentas, MFA, JWT, alias y cifrado. Rutas públicas a través del gateway; las internas no se documentan aquí.
+servers:
+  - url: /
+paths:
+  /api/identity/auth/register:
+    post:
+      tags: [auth]
+      summary: Registrar cuenta (multipart)
+      x-owner: Christian
+      x-milestone: C1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/login:
+    post:
+      tags: [auth]
+      summary: Iniciar sesión
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/mfa/verify:
+    post:
+      tags: [auth]
+      summary: Verificar segundo factor
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/refresh:
+    post:
+      tags: [auth]
+      summary: Renovar sesión con cookie
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/logout:
+    post:
+      tags: [auth]
+      summary: Cerrar sesión actual
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/oidc/start:
+    get:
+      tags: [auth]
+      summary: Iniciar acceso federado
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/oidc/callback:
+    get:
+      tags: [auth]
+      summary: Regreso de Keycloak
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/forgot:
+    post:
+      tags: [auth]
+      summary: Solicitar recuperación
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/reset:
+    post:
+      tags: [auth]
+      summary: Restablecer contraseña
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/verify-email:
+    post:
+      tags: [auth]
+      summary: Verificar correo
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/auth/resend-verification:
+    post:
+      tags: [auth]
+      summary: Reenviar verificación
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/me:
+    get:
+      tags: [profile]
+      summary: Consultar cuenta propia
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+    patch:
+      tags: [profile]
+      summary: Actualizar teléfono o dirección
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/me/mfa/enroll:
+    post:
+      tags: [profile]
+      summary: Enrolar segundo factor
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/me/mfa/confirm:
+    post:
+      tags: [profile]
+      summary: Confirmar segundo factor
+      x-owner: Christian
+      x-milestone: C2
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/me/bid-keys:
+    post:
+      tags: [profile]
+      summary: Registrar clave pública de pujas
+      x-owner: Christian
+      x-milestone: C4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/me/bid-keys/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    delete:
+      tags: [profile]
+      summary: Revocar clave de pujas
+      x-owner: Christian
+      x-milestone: C4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/users:
+    get:
+      tags: [admin]
+      summary: Listar cuentas
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/users/{id}/document:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [admin]
+      summary: Consultar documento de identidad
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/users/{id}/review:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [admin]
+      summary: Revisar cuenta
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/users/{id}/status:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [admin]
+      summary: Cambiar estado
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/users/{id}/roles:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [admin]
+      summary: Cambiar roles
+      x-owner: Christian
+      x-milestone: C3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/aliases/reveal:
+    post:
+      tags: [aliases]
+      summary: Revelar identidad con justificación
+      x-owner: Christian
+      x-milestone: C4
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/identity/admin/aliases/{grantId}/close:
+    parameters:
+      - { name: grantId, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [aliases]
+      summary: Cerrar consulta de identidad
+      x-owner: Christian
+      x-milestone: C4
+      responses:
+        '501': { description: Pendiente de implementación }

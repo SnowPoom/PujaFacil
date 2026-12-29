@@ -1,0 +1,71 @@
+openapi: 3.1.0
+info:
+  title: PujaFácil · Messaging
+  version: 2.0.0
+  description: Chat, presencia, avisos y correo. Rutas públicas a través del gateway; las internas no se documentan aquí.
+servers:
+  - url: /
+paths:
+  /api/messaging/rooms:
+    get:
+      tags: [rooms]
+      summary: Listar salas autorizadas
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/messaging/rooms/{id}/messages:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [rooms]
+      summary: Historial de sala
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/messaging/rooms/private:
+    post:
+      tags: [rooms]
+      summary: Abrir sala de atención
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/messaging/rooms/{id}/messages/{messageId}/hide:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - { name: messageId, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [rooms]
+      summary: Ocultar mensaje
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/messaging/notifications:
+    get:
+      tags: [notifications]
+      summary: Listar avisos
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/messaging/notifications/{id}/read:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    patch:
+      tags: [notifications]
+      summary: Marcar aviso como leído
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }
+  /ws:
+    get:
+      tags: [realtime]
+      summary: Canal WebSocket pf.v1
+      x-owner: Kevin
+      x-milestone: K1
+      responses:
+        '501': { description: Pendiente de implementación }

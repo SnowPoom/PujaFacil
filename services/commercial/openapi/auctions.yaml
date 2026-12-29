@@ -1,0 +1,53 @@
+# Fragmento OpenAPI: auctions. Propietario: Antony.
+paths:
+  /api/commercial/auctions:
+    get:
+      tags: [auctions]
+      summary: Listar subastas
+      x-owner: Antony
+      x-milestone: A3
+      responses:
+        '501': { description: Pendiente de implementación }
+    post:
+      tags: [auctions]
+      summary: Crear subasta
+      x-owner: Antony
+      x-milestone: A3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/auctions/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    get:
+      tags: [auctions]
+      summary: Detalle compuesto con Identity
+      x-owner: Antony
+      x-milestone: A3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/auctions/{id}/actions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+    post:
+      tags: [auctions]
+      summary: Publicar, suspender, reanudar o cancelar
+      x-owner: Antony
+      x-milestone: A3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/my/auctions:
+    get:
+      tags: [auctions]
+      summary: Subastas propias
+      x-owner: Antony
+      x-milestone: A3
+      responses:
+        '501': { description: Pendiente de implementación }
+  /api/commercial/admin/auctions:
+    get:
+      tags: [auctions]
+      summary: Gestión de subastas
+      x-owner: Antony
+      x-milestone: A3
+      responses:
+        '501': { description: Pendiente de implementación }
