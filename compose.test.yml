@@ -1,0 +1,53 @@
+# Dependencias desechables para npm run test:integration. Proyecto, puertos y datos separados del entorno local.
+# Los datos viven en memoria; las credenciales solo sirven para este contenedor en 127.0.0.1.
+name: pujafacil-2b-test
+
+services:
+  db-test:
+    image: postgres:16.16-alpine3.24
+    command: ['postgres', '-c', 'fsync=off', '-c', 'synchronous_commit=off']
+    mem_limit: 256m
+    environment:
+      POSTGRES_PASSWORD: test
+    tmpfs: [/var/lib/postgresql/data]
+    ports: ['127.0.0.1:55432:5432']
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  broker-definitions:
+    image: node:24.24.0-bookworm-slim
+    network_mode: none
+    command: ['node', '/rabbitmq/render-definitions.mjs', '/definitions/definitions.json', '100', '101']
+    environment:
+      IDENTITY_BROKER_PASSWORD: test
+      COMMERCIAL_BROKER_PASSWORD: test
+      MESSAGING_BROKER_PASSWORD: test
+      AUDIT_BROKER_PASSWORD: test
+    volumes:
+      - ./infra/rabbitmq:/rabbitmq:ro
+      - definitions:/definitions
+
+  # Misma topología y permisos que el entorno real, sin TLS.
+  broker-test:
+    image: rabbitmq:4.4.2-alpine
+    mem_limit: 384m
+    volumes:
+      - definitions:/definitions:ro
+      - ./infra/rabbitmq/rabbitmq.test.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    tmpfs: [/var/lib/rabbitmq]
+    ports: ['127.0.0.1:55672:5672']
+    healthcheck:
+      # rabbitmq-diagnostics, como root, crearía la cookie de Erlang antes que el servidor e impediría su primer arranque.
+      # El puerto se abre al final, con la topología ya cargada.
+      test: ['CMD', 'nc', '-z', '127.0.0.1', '5672']
+      interval: 5s
+      timeout: 10s
+      retries: 20
+    depends_on:
+      broker-definitions: { condition: service_completed_successfully }
+
+volumes:
+  definitions:

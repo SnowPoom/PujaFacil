@@ -1,6 +1,7 @@
 -- CreateTable
 CREATE TABLE "OutboxEvent" (
     "id" UUID NOT NULL,
+    "source" TEXT NOT NULL,
     "type" TEXT NOT NULL,
     "aggregateId" TEXT NOT NULL,
     "aggregateVersion" INTEGER NOT NULL DEFAULT 0,

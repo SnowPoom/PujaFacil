@@ -1,0 +1,58 @@
+{
+  "vhost": "pujafacil",
+  "exchanges": [
+    { "name": "pf.events.v1", "type": "topic" },
+    { "name": "pf.mail.v1", "type": "direct" },
+    { "name": "pf.dlx.messaging", "type": "direct" },
+    { "name": "pf.dlx.audit", "type": "direct" }
+  ],
+  "retryDelayMs": 10000,
+  "queues": [
+    {
+      "name": "messaging.events",
+      "bindings": [{ "exchange": "pf.events.v1", "keys": ["identity.account.changed", "commercial.#"] }]
+    },
+    {
+      "name": "messaging.mail",
+      "bindings": [{ "exchange": "pf.mail.v1", "keys": ["identity.mail.requested"] }]
+    },
+    {
+      "name": "audit.events",
+      "bindings": [{ "exchange": "pf.events.v1", "keys": ["security.audit.recorded"] }]
+    },
+    {
+      "name": "audit.evidence",
+      "bindings": [{ "exchange": "pf.events.v1", "keys": ["security.bid.evidence"] }]
+    }
+  ],
+  "users": [
+    {
+      "name": "pf_identity",
+      "passwordEnv": "IDENTITY_BROKER_PASSWORD",
+      "write": "^pf\\.(events|mail)\\.v1$",
+      "read": "^$",
+      "eventKeys": "^(identity\\.account\\.changed|security\\.audit\\.recorded)$"
+    },
+    {
+      "name": "pf_commercial",
+      "passwordEnv": "COMMERCIAL_BROKER_PASSWORD",
+      "write": "^pf\\.events\\.v1$",
+      "read": "^$",
+      "eventKeys": "^(commercial\\..+|security\\.(audit\\.recorded|bid\\.evidence))$"
+    },
+    {
+      "name": "pf_messaging",
+      "passwordEnv": "MESSAGING_BROKER_PASSWORD",
+      "write": "^pf\\.(events\\.v1|dlx\\.messaging)$",
+      "read": "^messaging\\.(events|mail)$",
+      "eventKeys": "^security\\.audit\\.recorded$"
+    },
+    {
+      "name": "pf_audit",
+      "passwordEnv": "AUDIT_BROKER_PASSWORD",
+      "write": "^pf\\.dlx\\.audit$",
+      "read": "^audit\\.(events|evidence)$",
+      "eventKeys": "^$"
+    }
+  ]
+}

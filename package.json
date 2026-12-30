@@ -24,7 +24,14 @@
     "lint": "eslint . && npm run typecheck --workspaces",
     "test": "npm run build:packages && npm run test --workspaces",
     "check:pending": "node scripts/check-pending.mjs",
-    "check:tracked": "node scripts/check-tracked-files.mjs"
+    "check:tracked": "node scripts/check-tracked-files.mjs",
+    "test:integration": "npm run build:packages && npm run test:integration --workspaces --if-present",
+    "test:stack:up": "docker compose -f compose.test.yml up -d --wait db-test broker-test",
+    "test:stack:down": "docker compose -f compose.test.yml down -v",
+    "db:seed": "npm run db:seed --workspaces --if-present",
+    "env:init": "node scripts/init-env.mjs",
+    "tls:export": "node scripts/export-ca.mjs",
+    "smoke:compose": "node --env-file-if-exists=.env scripts/smoke-compose.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

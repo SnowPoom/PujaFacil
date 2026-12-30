@@ -1,0 +1,27 @@
+# Acceso desde el host para desarrollo parcial. Se activa de forma explícita y solo escucha en 127.0.0.1:
+#   docker compose -f compose.yml -f compose.dev.yml up -d db-identity rabbitmq
+services:
+  db-identity:
+    ports: ['127.0.0.1:5433:5432']
+    networks: [db-identity, dev]
+  db-commercial:
+    ports: ['127.0.0.1:5434:5432']
+    networks: [db-commercial, dev]
+  db-messaging:
+    ports: ['127.0.0.1:5435:5432']
+    networks: [db-messaging, dev]
+  db-audit:
+    ports: ['127.0.0.1:5436:5432']
+    networks: [db-audit, dev]
+  rabbitmq:
+    ports: ['127.0.0.1:5671:5671']
+    networks: [broker, dev]
+  # Consola de administración: https://localhost:8444/auth/admin/
+  keycloak:
+    environment:
+      KC_HOSTNAME_ADMIN: https://localhost:8444/auth
+    ports: ['127.0.0.1:8444:8443']
+
+networks:
+  # Las redes internas no admiten puertos publicados.
+  dev:

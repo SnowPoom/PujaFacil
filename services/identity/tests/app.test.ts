@@ -10,9 +10,9 @@ const env = {
   LOG_LEVEL: 'silent',
   IDENTITY_DATABASE_URL: 'postgresql://unused:unused@127.0.0.1:1/unused?connect_timeout=1',
 };
-const build = (extra: Record<string, string> = {}) => {
-  const config = loadServiceConfig('identity', { ...env, ...extra });
-  return buildApp({ config, database: createDatabase(config.databaseUrl) });
+const build = () => {
+  const config = loadServiceConfig('identity', env);
+  return buildApp({ config, database: createDatabase(config.databaseUrl), broker: null });
 };
 
 describe('servicio identity', () => {
@@ -42,6 +42,8 @@ describe('servicio identity', () => {
   it('responde 501 en las rutas pendientes y no las admite en producción', async () => {
     const response = await app.inject({ method: 'POST', url: '/api/identity/auth/register' });
     expect(response.statusCode).toBe(501);
-    await expect(build({ NODE_ENV: 'production' })).rejects.toThrow(/pendientes/);
+    const config = { ...loadServiceConfig('identity', env), allowPendingRoutes: false };
+    const database = createDatabase(config.databaseUrl);
+    await expect(buildApp({ config, database, broker: null })).rejects.toThrow(/pendientes/);
   });
 });

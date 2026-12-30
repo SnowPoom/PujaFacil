@@ -1,0 +1,30 @@
+# Límites por IP de origen. Los valores y su motivo están en infra/README.md.
+http:
+  middlewares:
+    rate-auth:
+      rateLimit: { average: 10, period: 1m, burst: 10 }
+    rate-api:
+      rateLimit: { average: 120, period: 1m, burst: 60 }
+    rate-files:
+      rateLimit: { average: 600, period: 1m, burst: 100 }
+    rate-ws:
+      rateLimit: { average: 30, period: 1m, burst: 10 }
+    rate-static:
+      rateLimit: { average: 600, period: 1m, burst: 200 }
+
+    body-json:
+      buffering: { maxRequestBodyBytes: 1048576 }
+    # 20 MiB del PDF más grande admitido y margen para el resto del multipart.
+    body-upload:
+      buffering: { maxRequestBodyBytes: 23068672, memRequestBodyBytes: 2097152 }
+
+    security-headers:
+      headers:
+        stsSeconds: 31536000
+        contentTypeNosniff: true
+        frameDeny: true
+        referrerPolicy: strict-origin-when-cross-origin
+        permissionsPolicy: 'camera=(), microphone=(), geolocation=()'
+        customResponseHeaders:
+          Server: ''
+          X-Powered-By: ''

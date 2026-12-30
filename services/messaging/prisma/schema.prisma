@@ -15,6 +15,7 @@ datasource db {
 model OutboxEvent {
   /// Es también el eventId del sobre publicado.
   id               String    @id @db.Uuid
+  source           String
   type             String
   aggregateId      String
   aggregateVersion Int       @default(0)
