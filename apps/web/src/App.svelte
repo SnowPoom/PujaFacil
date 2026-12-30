@@ -1,9 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import Footer from './components/layout/Footer.svelte';
+  import Header from './components/layout/Header.svelte';
+  import ErrorState from './components/ui/ErrorState.svelte';
+  import Loading from './components/ui/Loading.svelte';
   import { bootstrap } from './lib/auth';
   import { matchRoute, type PageComponent, type Route } from './routes';
 
   let pathname = $state(window.location.pathname);
+  let retryCount = $state(0);
   const match = $derived(matchRoute(pathname));
 
   async function loadPage(route: Route): Promise<PageComponent> {
@@ -18,6 +23,7 @@
     event.preventDefault();
     window.history.pushState(null, '', link.href);
     pathname = window.location.pathname;
+    retryCount = 0;
     window.scrollTo(0, 0);
   }
 
@@ -29,25 +35,31 @@
 <svelte:window onpopstate={() => (pathname = window.location.pathname)} />
 <svelte:document onclick={onNavigate} />
 
-<header class="pf-header">
-  <a href="/" class="pf-header__logo" aria-label="PujaFácil — Inicio">Puja<span>Fácil</span></a>
-</header>
+<div class="pf-shell">
+  <Header {pathname} />
 
-<main class="pf-page">
-  {#if match}
-    {#key pathname}
-      {#await loadPage(match.route)}
-        <p aria-live="polite">Cargando…</p>
-      {:then Page}
-        <Page id={match.id} />
-      {:catch}
-        <p class="pf-error" role="alert">No se pudo cargar la página. Revisa tu conexión e inténtalo de nuevo.</p>
-      {/await}
-    {/key}
-  {:else}
-    <section class="pf-card">
-      <h1 class="pf-title">Página no encontrada</h1>
-      <a href="/">Volver al catálogo</a>
-    </section>
-  {/if}
-</main>
+  <main class="pf-page">
+    {#if match}
+      {#key `${pathname}:${retryCount}`}
+        {#await loadPage(match.route)}
+          <Loading message="Cargando…" />
+        {:then Page}
+          <Page id={match.id} />
+        {:catch}
+          <ErrorState
+            title="No se pudo cargar la página"
+            message="No se pudo cargar la página. Revisa tu conexión e inténtalo de nuevo."
+            onRetry={() => (retryCount += 1)}
+          />
+        {/await}
+      {/key}
+    {:else}
+      <section class="pf-card">
+        <h1 class="pf-title">Página no encontrada</h1>
+        <a href="/">Volver al catálogo</a>
+      </section>
+    {/if}
+  </main>
+
+  <Footer />
+</div>
