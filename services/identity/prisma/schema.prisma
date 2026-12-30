@@ -11,6 +11,218 @@ datasource db {
   url      = env("IDENTITY_DATABASE_URL")
 }
 
+enum Role {
+  COMPRADOR
+  VENDEDOR
+  VERIFICADOR
+  ADMIN_SUBASTAS
+  AUDITOR
+}
+
+enum UserStatus {
+  PENDIENTE
+  ACTIVA
+  SUSPENDIDA
+  CERRADA
+}
+
+enum FileStatus {
+  CUARENTENA
+  DISPONIBLE
+  APROBADO
+  COMPROMETIDO
+  RECHAZADO
+}
+
+enum AccountReviewOutcome {
+  APROBADA
+  RECHAZADA
+}
+
+enum BidSigningKeyStatus {
+  ACTIVA
+  REVOCADA
+}
+
+model User {
+  id               String              @id @default(uuid())
+  status           UserStatus          @default(PENDIENTE)
+  emailLookup      String              @unique @db.VarChar(64)
+  emailEncrypted   String
+  emailVerifiedAt  DateTime?           @db.Timestamptz(3)
+  nameEncrypted    String
+  cedulaEncrypted  String
+  phoneEncrypted   String?
+  addressEncrypted String?
+  passwordHash     String?
+  authVersion      Int                 @default(0)
+  termsVersion     String              @db.VarChar(32)
+  termsAcceptedAt  DateTime            @db.Timestamptz(3)
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+  roles            UserRole[]
+  documents        IdentityDocument[]
+  reviewsPerformed AccountReview[]     @relation("AccountReviewer")
+  sessions         RefreshSession[]
+  resets           PasswordReset[]
+  verifications    EmailVerification[]
+  identities       FederatedIdentity[]
+  mfa              MfaCredential?
+  loginAttempts    LoginAttempt[]
+  aliases          AuctionAlias[]
+  reveals          RevealGrant[]       @relation("RevealSubject")
+  revealsOpened    RevealGrant[]       @relation("RevealAdmin")
+  bidKeys          BidSigningKey[]
+
+  @@index([status, createdAt, id])
+}
+
+model UserRole {
+  userId String
+  role   Role
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([userId, role])
+  @@index([role, userId])
+}
+
+model IdentityDocument {
+  id         String          @id @default(uuid())
+  userId     String
+  version    Int
+  storageKey String          @unique @db.Uuid
+  status     FileStatus      @default(CUARENTENA)
+  hash       String          @db.VarChar(64)
+  mimeType   String          @db.VarChar(32)
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  user       User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  reviews    AccountReview[]
+
+  @@unique([userId, version])
+  @@index([status, createdAt])
+}
+
+model AccountReview {
+  id              String               @id @default(uuid())
+  userId          String
+  documentVersion Int
+  reviewerId      String
+  outcome         AccountReviewOutcome
+  reason          String               @db.VarChar(60)
+  reviewedAt      DateTime             @default(now()) @db.Timestamptz(3)
+  document        IdentityDocument     @relation(fields: [userId, documentVersion], references: [userId, version], onDelete: Restrict)
+  reviewer        User                 @relation("AccountReviewer", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, documentVersion])
+  @@index([reviewerId, reviewedAt])
+}
+
+model RefreshSession {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique @db.VarChar(128)
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, revokedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique @db.VarChar(128)
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
+
+model EmailVerification {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique @db.VarChar(128)
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
+
+model FederatedIdentity {
+  id      String @id @default(uuid())
+  userId  String
+  issuer  String @db.VarChar(512)
+  subject String @db.VarChar(255)
+  user    User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([issuer, subject])
+  @@index([userId])
+}
+
+model MfaCredential {
+  userId          String    @id
+  encryptedSecret String
+  enabledAt       DateTime? @db.Timestamptz(3)
+  lastUsedStep    BigInt?
+  user            User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+}
+
+model LoginAttempt {
+  emailLookup    String    @id @db.VarChar(64)
+  userId         String?
+  failures       Int       @default(0)
+  firstFailureAt DateTime? @db.Timestamptz(3)
+  blockedUntil   DateTime? @db.Timestamptz(3)
+  user           User?     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([blockedUntil])
+}
+
+model AuctionAlias {
+  auctionId String @db.VarChar(64)
+  userId    String
+  alias     String @db.VarChar(60)
+  user      User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([auctionId, userId])
+  @@unique([auctionId, alias])
+  @@index([userId])
+}
+
+model RevealGrant {
+  id         String    @id @default(uuid())
+  userId     String
+  adminId    String
+  auctionId  String    @db.VarChar(64)
+  reasonCode String    @db.VarChar(60)
+  openedAt   DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt  DateTime  @db.Timestamptz(3)
+  closedAt   DateTime? @db.Timestamptz(3)
+  user       User      @relation("RevealSubject", fields: [userId], references: [id], onDelete: Restrict)
+  admin      User      @relation("RevealAdmin", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([adminId, expiresAt])
+  @@index([userId])
+}
+
+model BidSigningKey {
+  id        String              @id @default(uuid())
+  userId    String
+  publicKey Json
+  status    BidSigningKeyStatus @default(ACTIVA)
+  createdAt DateTime            @default(now()) @db.Timestamptz(3)
+  revokedAt DateTime?           @db.Timestamptz(3)
+  user      User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, status])
+}
+
 /// Tabla técnica que usa @pf/server (outbox). El evento se inserta en la misma transacción que el cambio.
 model OutboxEvent {
   /// Es también el eventId del sobre publicado.

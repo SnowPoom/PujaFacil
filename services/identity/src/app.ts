@@ -1,6 +1,12 @@
 import { type Broker, createServiceApp, registerOpenApi, type ServiceConfig } from '@pf/server';
+import { registerSecurity } from '@pf/server/security/guards';
+import { localIdentityJwks } from '@pf/server/security/jwt';
 import type { FastifyInstance } from 'fastify';
 import type { Database } from './infrastructure/prisma.js';
+import { identityAccountsConfig } from './modules/accounts/config.js';
+import { localSessionAuthorizer } from './modules/accounts/repository.js';
+import { registerAccountRoutes } from './modules/accounts/routes.js';
+import { createAccountsService } from './modules/accounts/service.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
 import { registerProfileRoutes } from './modules/profile/routes.js';
 import { registerAdminRoutes } from './modules/admin/routes.js';
@@ -12,12 +18,14 @@ export interface AppDependencies {
   database: Database;
   /** null en desarrollo sin RabbitMQ. */
   broker: Broker | null;
+  /** Defaults to the process configuration. Tests can provide isolated mounts and storage. */
+  environment?: NodeJS.ProcessEnv;
 }
 
 export const openApiFile = new URL('../openapi.yaml', import.meta.url);
 
 /** Construye la aplicación sin escuchar en un puerto, de modo que las pruebas puedan usar `inject`. */
-export async function buildApp({ config, database, broker }: AppDependencies): Promise<FastifyInstance> {
+export async function buildApp({ config, database, broker, environment = process.env }: AppDependencies): Promise<FastifyInstance> {
   const app = createServiceApp(config);
   app.pf.addReadinessCheck('database', async () => {
     await database.$queryRaw`SELECT 1`;
@@ -36,6 +44,12 @@ export async function buildApp({ config, database, broker }: AppDependencies): P
   });
 
   await registerOpenApi(app, openApiFile);
+  registerSecurity(app, {
+    jwtKey: localIdentityJwks(environment.IDENTITY_ACCESS_JWKS_FILE),
+    authorize: localSessionAuthorizer(database),
+  });
+  const accounts = identityAccountsConfig({ ...environment, NODE_ENV: config.env });
+  await registerAccountRoutes(app, createAccountsService(database, accounts));
   registerAuthRoutes(app);
   registerProfileRoutes(app);
   registerAdminRoutes(app);

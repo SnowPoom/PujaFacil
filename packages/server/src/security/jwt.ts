@@ -1,5 +1,6 @@
 import { idSchema, identityRolesSchema } from '@pf/contracts';
-import { createRemoteJWKSet, customFetch, decodeProtectedHeader, errors, jwtVerify, type JWTVerifyGetKey } from 'jose';
+import { readFile } from 'node:fs/promises';
+import { createLocalJWKSet, createRemoteJWKSet, customFetch, decodeProtectedHeader, errors, jwtVerify, type JWTVerifyGetKey } from 'jose';
 import { z } from 'zod';
 import { HttpError } from '../errors.js';
 import { identityUnavailable, type serviceClient } from './service-client.js';
@@ -22,6 +23,35 @@ export type AccessClaims = z.infer<typeof jwtClaims>;
 
 export const unauthenticated = (): HttpError =>
   new HttpError(401, 'UNAUTHENTICATED', 'La sesión no es válida. Inicia sesión para continuar.');
+
+const base64Url = z.string().min(1).max(2048).regex(/^[A-Za-z0-9_-]+$/);
+const publicJwks = z.strictObject({
+  keys: z.array(z.strictObject({
+    kid: idSchema,
+    kty: z.literal('RSA'),
+    n: base64Url,
+    e: base64Url,
+    alg: z.literal('RS256').optional(),
+    use: z.literal('sig').optional(),
+    key_ops: z.tuple([z.literal('verify')]).optional(),
+  })).min(1).max(16),
+});
+
+/** Identity can validate its own access tokens against mounted public keys without calling itself. */
+export function localIdentityJwks(file?: string): JWTVerifyGetKey {
+  let keySet: Promise<ReturnType<typeof createLocalJWKSet>> | undefined;
+  return async (header, token) => {
+    if (!file) throw identityUnavailable();
+    keySet ??= readFile(file, 'utf8')
+      .then((json) => createLocalJWKSet(publicJwks.parse(JSON.parse(json) as unknown)))
+      .catch(() => {
+        keySet = undefined;
+        throw identityUnavailable();
+      });
+    const getKey = await keySet;
+    return getKey(header, token);
+  };
+}
 
 export function identityJwks(client: ReturnType<typeof serviceClient>): JWTVerifyGetKey {
   return createRemoteJWKSet(new URL(JWKS_PATH, client.url), {
