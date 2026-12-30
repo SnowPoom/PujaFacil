@@ -1,211 +1,900 @@
 openapi: 3.1.0
 info:
-  title: PujaFácil · Identity
-  version: 2.0.0
-  description: Cuentas, MFA, JWT, alias y cifrado. Rutas públicas a través del gateway; las internas no se documentan aquí.
+  {
+    title: PujaFácil · Identity,
+    version: 2.0.0,
+    description: 'Cuentas, MFA, JWT, alias y cifrado. Rutas públicas a través del gateway.'
+  }
 servers:
-  - url: /
+  - { url: / }
 paths:
   /api/identity/auth/register:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Registrar cuenta (multipart)
       x-owner: Christian
       x-milestone: C1
       responses:
-        '501': { description: Pendiente de implementación }
+        '201':
+          description: Creado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Registered' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/Register' }
   /api/identity/auth/login:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Iniciar sesión
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/LoginResult' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Login' }
   /api/identity/auth/mfa/verify:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Verificar segundo factor
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Access' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MfaVerify' }
   /api/identity/auth/refresh:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Renovar sesión con cookie
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Access' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      security:
+        - refresh: []
   /api/identity/auth/logout:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Cerrar sesión actual
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Logout' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      security:
+        - refresh: []
   /api/identity/auth/oidc/start:
     get:
-      tags: [auth]
+      tags: [ auth ]
       summary: Iniciar acceso federado
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '302':
+          description: Redirige al proveedor o a la SPA
+          headers:
+            Location:
+              schema: { type: string }
+        '501': { $ref: '#/components/responses/Pending' }
   /api/identity/auth/oidc/callback:
     get:
-      tags: [auth]
+      tags: [ auth ]
       summary: Regreso de Keycloak
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '302':
+          description: Redirige al proveedor o a la SPA
+          headers:
+            Location:
+              schema: { type: string }
+        '501': { $ref: '#/components/responses/Pending' }
+      parameters:
+        - name: state
+          in: query
+          required: true
+          schema: { type: string, maxLength: 256 }
+        - name: code
+          in: query
+          required: true
+          schema: { type: string, maxLength: 2048 }
   /api/identity/auth/forgot:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Solicitar recuperación
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Confirmation' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailRequest' }
   /api/identity/auth/reset:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Restablecer contraseña
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Confirmation' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Reset' }
   /api/identity/auth/verify-email:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Verificar correo
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Confirmation' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TokenRequest' }
   /api/identity/auth/resend-verification:
     post:
-      tags: [auth]
+      tags: [ auth ]
       summary: Reenviar verificación
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Confirmation' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailRequest' }
   /api/identity/me:
     get:
-      tags: [profile]
+      tags: [ profile ]
       summary: Consultar cuenta propia
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/UserSelf' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      security:
+        - bearer: []
     patch:
-      tags: [profile]
+      tags: [ profile ]
       summary: Actualizar teléfono o dirección
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/UserSelf' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProfilePatch' }
+      security:
+        - bearer: []
   /api/identity/me/mfa/enroll:
     post:
-      tags: [profile]
+      tags: [ profile ]
       summary: Enrolar segundo factor
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/MfaEnrollment' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MfaEnroll' }
+      security:
+        - bearer: []
   /api/identity/me/mfa/confirm:
     post:
-      tags: [profile]
+      tags: [ profile ]
       summary: Confirmar segundo factor
       x-owner: Christian
       x-milestone: C2
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/MfaConfirmed' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MfaConfirm' }
+      security:
+        - bearer: []
   /api/identity/me/bid-keys:
     post:
-      tags: [profile]
+      tags: [ profile ]
       summary: Registrar clave pública de pujas
       x-owner: Christian
       x-milestone: C4
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/BidKeyRegistered' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BidKeyRegister' }
+      security:
+        - bearer: []
   /api/identity/me/bid-keys/{id}:
     parameters:
-      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, maxLength: 64 }
     delete:
-      tags: [profile]
+      tags: [ profile ]
       summary: Revocar clave de pujas
       x-owner: Christian
       x-milestone: C4
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/BidKeyRevoked' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      security:
+        - bearer: []
   /api/identity/admin/users:
     get:
-      tags: [admin]
+      tags: [ admin ]
       summary: Listar cuentas
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/Users' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      security:
+        - bearer: []
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [ PENDIENTE, ACTIVA, SUSPENDIDA, CERRADA ]
   /api/identity/admin/users/{id}/document:
     parameters:
-      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, maxLength: 64 }
     get:
-      tags: [admin]
+      tags: [ admin ]
       summary: Consultar documento de identidad
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Documento autorizado con ticket temporal de revisión
+          headers:
+            X-Review-Ticket:
+              required: true
+              schema: { $ref: '#/components/schemas/ReviewTicket' }
+            Cache-Control:
+              schema: { type: string, const: 'private, no-store' }
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+            image/png:
+              schema: { type: string, format: binary }
+            image/jpeg:
+              schema: { type: string, format: binary }
+            image/webp:
+              schema: { type: string, format: binary }
+        '501': { $ref: '#/components/responses/Pending' }
+      security:
+        - bearer: []
   /api/identity/admin/users/{id}/review:
     parameters:
-      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, maxLength: 64 }
     post:
-      tags: [admin]
+      tags: [ admin ]
       summary: Revisar cuenta
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/UserSummary' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AccountReview' }
+      security:
+        - bearer: []
   /api/identity/admin/users/{id}/status:
     parameters:
-      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, maxLength: 64 }
     post:
-      tags: [admin]
+      tags: [ admin ]
       summary: Cambiar estado
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/UserSummary' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AccountStatus' }
+      security:
+        - bearer: []
   /api/identity/admin/users/{id}/roles:
     parameters:
-      - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, maxLength: 64 }
     post:
-      tags: [admin]
+      tags: [ admin ]
       summary: Cambiar roles
       x-owner: Christian
       x-milestone: C3
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/UserSummary' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AccountRoles' }
+      security:
+        - bearer: []
   /api/identity/admin/aliases/reveal:
     post:
-      tags: [aliases]
+      tags: [ aliases ]
       summary: Revelar identidad con justificación
       x-owner: Christian
       x-milestone: C4
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/RevealResult' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Reveal' }
+      security:
+        - bearer: []
   /api/identity/admin/aliases/{grantId}/close:
     parameters:
-      - { name: grantId, in: path, required: true, schema: { type: string, maxLength: 64 } }
+      - name: grantId
+        in: path
+        required: true
+        schema: { type: string, maxLength: 64 }
     post:
-      tags: [aliases]
+      tags: [ aliases ]
       summary: Cerrar consulta de identidad
       x-owner: Christian
       x-milestone: C4
       responses:
-        '501': { description: Pendiente de implementación }
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ ok, data ]
+                properties:
+                  ok: { const: true }
+                  data: { $ref: '#/components/schemas/RevealClose' }
+        '501': { $ref: '#/components/responses/Pending' }
+        default: { $ref: '#/components/responses/Error' }
+      security:
+        - bearer: []
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+    refresh: { type: apiKey, in: cookie, name: pf_refresh }
+  schemas:
+    Error:
+      type: object
+      required: [ ok, error ]
+      properties:
+        ok: { const: false }
+        error:
+          type: object
+          required: [ code, message ]
+          properties:
+            code: { type: string }
+            message: { type: string }
+    Register:
+      type: object
+      properties:
+        nombreCompleto: { type: string, minLength: 3, maxLength: 100 }
+        email: { type: string, maxLength: 254, format: email }
+        password: { type: string, maxLength: 64, minLength: 15 }
+        cedula: { type: string, pattern: '^\d{10}$' }
+        telefono: { type: string, minLength: 7, maxLength: 25, pattern: '^\+?[\d ()-]+$' }
+        direccion: { type: string, minLength: 3, maxLength: 250 }
+        roles: { type: string, description: 'Arreglo JSON con uno o ambos roles COMPRADOR y VENDEDOR, sin duplicados.' }
+        acceptTerms:
+          type: string
+          enum: [ 'true' ]
+        termsVersion: { type: string, minLength: 1, maxLength: 32, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]*$' }
+        identidad: { type: string, format: binary, description: 'JPEG, PNG o WebP hasta 10 MiB o PDF hasta 20 MiB.' }
+      required: [ nombreCompleto, email, password, cedula, roles, acceptTerms, termsVersion, identidad ]
+      additionalProperties: false
+    Access:
+      type: object
+      properties:
+        accessToken: { type: string, minLength: 1, maxLength: 8192 }
+        user: { $ref: '#/components/schemas/UserSelf' }
+      required: [ accessToken, user ]
+      additionalProperties: false
+    MfaChallenge:
+      type: object
+      properties:
+        mfaRequired: { type: boolean, const: true }
+        challengeId: { type: string, minLength: 1, maxLength: 64 }
+      required: [ mfaRequired, challengeId ]
+      additionalProperties: false
+    LoginResult:
+      oneOf:
+        - { $ref: '#/components/schemas/Access' }
+        - { $ref: '#/components/schemas/MfaChallenge' }
+    UserSelf:
+      type: object
+      properties:
+        id: { type: string, minLength: 1, maxLength: 64 }
+        roles:
+          maxItems: 5
+          type: array
+          items:
+            type: string
+            enum: [ COMPRADOR, VENDEDOR, VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
+        status:
+          type: string
+          enum: [ PENDIENTE, ACTIVA, SUSPENDIDA, CERRADA ]
+        nombreCompleto: { type: string, minLength: 3, maxLength: 100 }
+        email: { type: string, maxLength: 254, format: email }
+        telefono: { type: string, minLength: 7, maxLength: 25, pattern: '^\+?[\d ()-]+$' }
+        direccion: { type: string, minLength: 3, maxLength: 250 }
+      required: [ id, roles, status, nombreCompleto, email ]
+      additionalProperties: false
+    UserSummary:
+      type: object
+      properties:
+        id: { type: string, minLength: 1, maxLength: 64 }
+        status:
+          type: string
+          enum: [ PENDIENTE, ACTIVA, SUSPENDIDA, CERRADA ]
+        roles:
+          maxItems: 5
+          type: array
+          items:
+            type: string
+            enum: [ COMPRADOR, VENDEDOR, VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
+      required: [ id, status, roles ]
+      additionalProperties: false
+    Users:
+      type: object
+      required: [ items, total, page, pageSize ]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/UserSummary' }
+        total: { type: integer, minimum: 0 }
+        page: { type: integer, minimum: 1 }
+        pageSize: { type: integer, minimum: 1, maximum: 100 }
+    ReviewTicket: { type: string, minLength: 20, maxLength: 256, pattern: '^[A-Za-z0-9_-]+$' }
+    Registered:
+      type: object
+      properties:
+        id: { type: string, minLength: 1, maxLength: 64 }
+        status: { type: string, const: PENDIENTE }
+      required: [ id, status ]
+      additionalProperties: false
+    Login:
+      type: object
+      properties:
+        email: { type: string, maxLength: 254, format: email }
+        password: { type: string, minLength: 1, maxLength: 256 }
+        mfaCode: { type: string, pattern: '^\d{6}$' }
+      required: [ email, password ]
+      additionalProperties: false
+    MfaVerify:
+      type: object
+      properties:
+        challengeId: { type: string, minLength: 1, maxLength: 64 }
+        code: { type: string, pattern: '^\d{6}$' }
+      required: [ challengeId, code ]
+      additionalProperties: false
+    Logout:
+      type: object
+      properties:
+        loggedOut: { type: boolean, const: true }
+      required: [ loggedOut ]
+      additionalProperties: false
+    EmailRequest:
+      type: object
+      properties:
+        email: { type: string, maxLength: 254, format: email }
+      required: [ email ]
+      additionalProperties: false
+    Confirmation:
+      type: object
+      properties:
+        message: { type: string, minLength: 1, maxLength: 250 }
+      required: [ message ]
+      additionalProperties: false
+    Reset:
+      type: object
+      properties:
+        token: { type: string, minLength: 20, maxLength: 256, pattern: '^[A-Za-z0-9_-]+$' }
+        password: { type: string, maxLength: 64, minLength: 15 }
+      required: [ token, password ]
+      additionalProperties: false
+    TokenRequest:
+      type: object
+      properties:
+        token: { type: string, minLength: 20, maxLength: 256, pattern: '^[A-Za-z0-9_-]+$' }
+      required: [ token ]
+      additionalProperties: false
+    ProfilePatch:
+      type: object
+      properties:
+        telefono: { type: string, minLength: 7, maxLength: 25, pattern: '^\+?[\d ()-]+$' }
+        direccion: { type: string, minLength: 3, maxLength: 250 }
+      additionalProperties: false
+    MfaEnroll:
+      type: object
+      properties:
+        password: { type: string, minLength: 1, maxLength: 256 }
+      required: [ password ]
+      additionalProperties: false
+    MfaEnrollment:
+      type: object
+      properties:
+        secret: { type: string, minLength: 16, maxLength: 128 }
+        uri: { type: string, maxLength: 512 }
+      required: [ secret, uri ]
+      additionalProperties: false
+    MfaConfirm:
+      type: object
+      properties:
+        code: { type: string, pattern: '^\d{6}$' }
+      required: [ code ]
+      additionalProperties: false
+    MfaConfirmed:
+      type: object
+      properties:
+        enabled: { type: boolean, const: true }
+      required: [ enabled ]
+      additionalProperties: false
+    BidKeyRegister:
+      type: object
+      properties:
+        publicKey:
+          type: object
+          properties:
+            kty: { type: string, const: EC }
+            crv: { type: string, const: P-256 }
+            x: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+            y: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+            ext: { type: boolean, const: true }
+            key_ops:
+              type: array
+              prefixItems:
+                - { type: string, const: verify }
+              items: false
+              minItems: 1
+              maxItems: 1
+          required: [ kty, crv, x, y ]
+          additionalProperties: false
+      required: [ publicKey ]
+      additionalProperties: false
+    BidKeyRegistered:
+      type: object
+      properties:
+        keyId: { type: string, minLength: 1, maxLength: 64 }
+      required: [ keyId ]
+      additionalProperties: false
+    BidKeyRevoked:
+      type: object
+      properties:
+        revoked: { type: boolean, const: true }
+      required: [ revoked ]
+      additionalProperties: false
+    AccountReview:
+      type: object
+      properties:
+        reviewTicket: { type: string, minLength: 20, maxLength: 256, pattern: '^[A-Za-z0-9_-]+$' }
+        outcome:
+          type: string
+          enum: [ APROBADA, RECHAZADA ]
+        reason: { type: string, pattern: '^[A-Z][A-Z0-9_]{2,59}$' }
+      required: [ reviewTicket, outcome, reason ]
+      additionalProperties: false
+    AccountStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ PENDIENTE, ACTIVA, SUSPENDIDA, CERRADA ]
+        reason: { type: string, pattern: '^[A-Z][A-Z0-9_]{2,59}$' }
+      required: [ status, reason ]
+      additionalProperties: false
+    AccountRoles:
+      type: object
+      properties:
+        roles:
+          maxItems: 5
+          type: array
+          items:
+            type: string
+            enum: [ COMPRADOR, VENDEDOR, VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
+        reason: { type: string, pattern: '^[A-Z][A-Z0-9_]{2,59}$' }
+      required: [ roles, reason ]
+      additionalProperties: false
+    Reveal:
+      type: object
+      properties:
+        auctionId: { type: string, minLength: 1, maxLength: 64 }
+        alias: { type: string, minLength: 1, maxLength: 60 }
+        reason: { type: string, pattern: '^[A-Z][A-Z0-9_]{2,59}$' }
+        mfaCode: { type: string, pattern: '^\d{6}$' }
+      required: [ auctionId, alias, reason, mfaCode ]
+      additionalProperties: false
+    RevealResult:
+      type: object
+      properties:
+        grantId: { type: string, minLength: 1, maxLength: 64 }
+        expiresAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+        identity:
+          type: object
+          properties:
+            id: { type: string, minLength: 1, maxLength: 64 }
+            nombreCompleto: { type: string, minLength: 3, maxLength: 100 }
+            email: { type: string, maxLength: 254, format: email }
+          required: [ id, nombreCompleto, email ]
+          additionalProperties: false
+      required: [ grantId, expiresAt, identity ]
+      additionalProperties: false
+    RevealClose:
+      type: object
+      properties:
+        closed: { type: boolean, const: true }
+      required: [ closed ]
+      additionalProperties: false
+  responses:
+    Pending: { description: Pendiente de implementación }
+    Error:
+      description: Solicitud rechazada o dependencia no disponible
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
