@@ -57,7 +57,7 @@ describe('autorización compartida', () => {
     const tokens = await Promise.all([
       sign({}, otherKey.privateKey), sign({ iat: now - 70, exp: now - 5 }),
       sign({ iss: 'other' }), sign({ aud: 'other' }), sign({ authVersion: 3 }),
-      sign({ sid: '' }), sign({ exp: now + 301 }),
+      sign({ sid: '' }), sign({ iat: now, exp: now + 301 }),
     ]);
     for (const token of tokens) expect((await get('/api/private', token)).statusCode).toBe(401);
   });
@@ -69,7 +69,37 @@ describe('autorización compartida', () => {
     const buyer = await sign({ roles: ['COMPRADOR'] });
     expect((await get('/api/private', buyer)).statusCode).toBe(403);
     expect((await get('/api/privileged', token)).statusCode).toBe(403);
+    expect((await get('/api/privileged', await sign({ amr: ['mfa'] }))).statusCode).toBe(403);
     expect((await get('/api/privileged', await sign({ amr: ['pwd', 'mfa'] }))).statusCode).toBe(200);
+  });
+
+  it('rechaza un JWT firmado con roles incompatibles antes de consultar la sesión', async () => {
+    authorize.mockClear();
+    const token = await sign({ roles: ['VENDEDOR', 'ADMIN_SUBASTAS'], amr: ['pwd', 'mfa'] });
+    expect((await get('/api/public', token)).statusCode).toBe(401);
+    expect(authorize).not.toHaveBeenCalled();
+  });
+
+  it('exige roles compatibles en la revalidación y permite una cuenta comprador-vendedor', async () => {
+    const token = await sign({ roles: ['COMPRADOR', 'VENDEDOR'] });
+    const check = vi.fn().mockResolvedValue({ active: true, status: 'ACTIVA', authVersion: 4, roles: ['COMPRADOR', 'VENDEDOR'] });
+    const sessionApp = createServiceApp(config);
+    registerSecurity(sessionApp, { jwtKey, authorize: check });
+    sessionApp.get('/api/private', async (request) => success(await requireActor(request, { roles: ['VENDEDOR'] })));
+    try {
+      const headers = { authorization: `Bearer ${token}` };
+      const accepted = await sessionApp.inject({ url: '/api/private', headers });
+      expect(accepted.statusCode).toBe(200);
+      expect(accepted.json().data.roles).toEqual(['COMPRADOR', 'VENDEDOR']);
+      check.mockResolvedValueOnce({ active: true, status: 'ACTIVA', authVersion: 4, roles: ['VENDEDOR', 'ADMIN_SUBASTAS'] });
+      expect((await sessionApp.inject({ url: '/api/private', headers })).statusCode).toBe(503);
+      check.mockResolvedValueOnce({ active: true, status: 'ACTIVA', authVersion: 4, roles: [] });
+      expect((await sessionApp.inject({ url: '/api/private', headers })).statusCode).toBe(403);
+      check.mockResolvedValueOnce(null);
+      expect((await sessionApp.inject({ url: '/api/private', headers })).statusCode).toBe(401);
+    } finally {
+      await sessionApp.close();
+    }
   });
 
   it('limita sesiones pendientes y deniega cuando no puede revalidar el sid', async () => {

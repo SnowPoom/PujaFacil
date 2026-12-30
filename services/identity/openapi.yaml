@@ -664,16 +664,25 @@ components:
       oneOf:
         - { $ref: '#/components/schemas/Access' }
         - { $ref: '#/components/schemas/MfaChallenge' }
+    IdentityRoles:
+      oneOf:
+        - type: array
+          maxItems: 2
+          uniqueItems: true
+          items:
+            type: string
+            enum: [ COMPRADOR, VENDEDOR ]
+        - type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            type: string
+            enum: [ VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
     UserSelf:
       type: object
       properties:
         id: { type: string, minLength: 1, maxLength: 64 }
-        roles:
-          maxItems: 5
-          type: array
-          items:
-            type: string
-            enum: [ COMPRADOR, VENDEDOR, VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
+        roles: { $ref: '#/components/schemas/IdentityRoles' }
         status:
           type: string
           enum: [ PENDIENTE, ACTIVA, SUSPENDIDA, CERRADA ]
@@ -690,12 +699,7 @@ components:
         status:
           type: string
           enum: [ PENDIENTE, ACTIVA, SUSPENDIDA, CERRADA ]
-        roles:
-          maxItems: 5
-          type: array
-          items:
-            type: string
-            enum: [ COMPRADOR, VENDEDOR, VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
+        roles: { $ref: '#/components/schemas/IdentityRoles' }
       required: [ id, status, roles ]
       additionalProperties: false
     Users:
@@ -764,6 +768,7 @@ components:
       additionalProperties: false
     ProfilePatch:
       type: object
+      minProperties: 1
       properties:
         telefono: { type: string, minLength: 7, maxLength: 25, pattern: '^\+?[\d ()-]+$' }
         direccion: { type: string, minLength: 3, maxLength: 250 }
@@ -850,11 +855,9 @@ components:
       type: object
       properties:
         roles:
-          maxItems: 5
-          type: array
-          items:
-            type: string
-            enum: [ COMPRADOR, VENDEDOR, VERIFICADOR, ADMIN_SUBASTAS, AUDITOR ]
+          allOf:
+            - { $ref: '#/components/schemas/IdentityRoles' }
+            - { type: array, minItems: 1 }
         reason: { type: string, pattern: '^[A-Z][A-Z0-9_]{2,59}$' }
       required: [ roles, reason ]
       additionalProperties: false

@@ -56,7 +56,8 @@ async function authenticate(
   const claims = await verifyAccessToken(bearer[1], getKey);
   let state;
   try {
-    state = await authorize({ userId: claims.sub, authVersion: claims.authVersion, sid: claims.sid }, request.id);
+    const result = await authorize({ userId: claims.sub, authVersion: claims.authVersion, sid: claims.sid }, request.id);
+    state = result === null ? null : identityAuthorizationSchema.parse(result);
   } catch {
     throw identityUnavailable();
   }

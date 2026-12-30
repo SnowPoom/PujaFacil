@@ -16,9 +16,12 @@ export const identityPasswordSchema = z.string().max(128).refine(
 );
 
 const distinctRoles = <T extends string>(roles: T[]): boolean => new Set(roles).size === roles.length;
-export const identityRolesSchema = z.array(roleSchema).max(5).refine(distinctRoles);
-export const identityRegistrationRolesSchema = z.array(z.enum(['COMPRADOR', 'VENDEDOR']))
-  .min(1).max(2).refine(distinctRoles);
+const commercialRoleSchema = roleSchema.extract(['COMPRADOR', 'VENDEDOR']);
+export const identityRolesSchema = z.array(roleSchema).max(2).refine(
+  (roles) => roles.length < 2 || (distinctRoles(roles) && roles.every((role) => commercialRoleSchema.safeParse(role).success)),
+  'Solo COMPRADOR y VENDEDOR pueden coexistir en una cuenta.',
+);
+export const identityRegistrationRolesSchema = z.array(commercialRoleSchema).min(1).max(2).refine(distinctRoles);
 
 /** Campos multipart después de decodificar roles y aceptación. El binario se valida en el servicio. */
 export const identityRegisterSchema = z.strictObject({
@@ -94,7 +97,7 @@ export const identityAccountReviewSchema = z.strictObject({
 });
 export const identityAccountStatusSchema = z.strictObject({ status: userStatusSchema, reason: reasonCodeSchema });
 export const identityAccountRolesSchema = z.strictObject({
-  roles: identityRolesSchema.refine((roles) => roles.length > 0),
+  roles: identityRolesSchema.min(1),
   reason: reasonCodeSchema,
 });
 export const identityRevealSchema = z.strictObject({
@@ -131,7 +134,8 @@ export const identityAuthorizeSchema = z.strictObject({
   userId: idSchema,
   authVersion: z.number().int().nonnegative(),
   sid: idSchema,
-  requiredRoles: identityRolesSchema.optional(),
+  // This list describes acceptable roles for a route rather than the roles on one account.
+  requiredRoles: z.array(roleSchema).max(5).refine(distinctRoles).optional(),
 });
 export const identityAuthorizationSchema = z.strictObject({
   active: z.boolean(),

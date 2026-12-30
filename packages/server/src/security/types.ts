@@ -27,4 +27,4 @@ export interface SecurityConfig {
   services?: ServiceClientConfig;
 }
 
-export const hasMfa = (actor: Pick<Actor, 'amr'>): boolean => actor.amr.includes('mfa');
+export const hasMfa = (actor: Pick<Actor, 'amr'>): boolean => actor.amr.includes('pwd') && actor.amr.includes('mfa');

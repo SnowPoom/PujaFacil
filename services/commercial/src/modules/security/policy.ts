@@ -9,6 +9,7 @@ export type CommercialAction =
   | 'DELIVERY_READ' | 'DELIVERY_MANAGE' | 'DISPUTE_MANAGE' | 'REPORT_READ';
 
 export interface CommercialResource {
+  scope?: 'public' | 'history';
   ownerId?: string;
   verifierId?: string;
   buyerId?: string;
@@ -25,9 +26,9 @@ const publicArticle = (status?: string): boolean => status === 'APROBADO' || sta
 const editableArticle = (status?: string): boolean => status === 'BORRADOR' || status === 'REQUIERE_CORRECCIONES';
 
 function canAccess(actor: Actor | null, action: CommercialAction, resource: CommercialResource): boolean {
-  if (action === 'ARTICLE_READ' && publicArticle(resource.status)) return true;
+  if (action === 'ARTICLE_READ' && resource.scope === 'public') return publicArticle(resource.status);
   if (action === 'FILE_READ' && resource.fileKind === 'FOTO' && publicArticle(resource.status) &&
-    (resource.fileStatus === 'DISPONIBLE' || resource.fileStatus === 'APROBADO')) return true;
+    resource.fileStatus === 'APROBADO') return true;
   if (!actor || actor.status !== 'ACTIVA' || actor.roles.includes('AUDITOR')) return false;
 
   const administrator = actor.roles.includes('ADMIN_SUBASTAS') && hasMfa(actor);
@@ -53,7 +54,7 @@ function canAccess(actor: Actor | null, action: CommercialAction, resource: Comm
       return owner && editableArticle(resource.status) &&
         (resource.fileKind === 'FOTO' || resource.fileKind === 'CERTIFICADO');
     case 'REVIEW_READ':
-      return assigned || administrator;
+      return assigned || administrator || (owner && resource.scope === 'history');
     case 'REVIEW_DECIDE':
       return assigned && resource.status === 'PENDIENTE';
     case 'REVIEW_ASSIGN':
