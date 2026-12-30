@@ -1,52 +1,94 @@
-import type { Role, UserStatus } from '@pf/contracts';
+import type { IdentityAccess, IdentityLogin, IdentityMfaChallenge, UserSelf } from '@pf/contracts';
 import { readonly, writable } from 'svelte/store';
 
-/**
- * Sesión de la SPA. Propietario: Christian (C6). Este archivo fija solo la interfaz pactada:
- * no simula un acceso, por lo que la sesión permanece anónima hasta su implementación.
- */
-export interface SessionUser {
-  id: string;
-  roles: Role[];
-  status: UserStatus;
-  nombreCompleto: string;
-}
+export type SessionUser = Pick<UserSelf, 'id' | 'roles' | 'status' | 'nombreCompleto'>;
+export type LoginInput = IdentityLogin;
 
 export type Session =
   | { state: 'loading'; user: null }
   | { state: 'anonymous'; user: null }
   | { state: 'authenticated'; user: SessionUser };
 
-export interface LoginInput {
-  email: string;
-  password: string;
-  mfaCode?: string;
-}
-
 const store = writable<Session>({ state: 'loading', user: null });
 export const session = readonly(store);
+let token: string | null = null;
+let mutations: Promise<unknown> = Promise.resolve();
+let refreshing: Promise<boolean> | undefined;
 
-const pending = (): Error => new Error('Autenticación pendiente (Christian, C6)');
+// The cookie can rotate on these responses. Apply the requests and state changes in the same order.
+function serialize<T>(change: () => Promise<T>): Promise<T> {
+  const operation = mutations.then(change);
+  mutations = operation.catch(() => undefined);
+  return operation;
+}
 
-/** Recupera la sesión al abrir la SPA. */
+async function post(endpoint: 'login' | 'refresh' | 'logout', body?: IdentityLogin): Promise<unknown> {
+  const response = await fetch(`/api/identity/auth/${endpoint}`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`Identity respondió con HTTP ${response.status}.`);
+  const payload: unknown = await response.json();
+  if (typeof payload !== 'object' || !payload || !('ok' in payload) || payload.ok !== true || !('data' in payload)) {
+    throw new Error('La respuesta de Identity no es válida.');
+  }
+  return payload.data;
+}
+
+function setAccess(access: IdentityAccess | null): void {
+  token = access?.accessToken ?? null;
+  if (!access) {
+    store.set({ state: 'anonymous', user: null });
+    return;
+  }
+  const { id, roles, status, nombreCompleto } = access.user;
+  store.set({ state: 'authenticated', user: { id, roles, status, nombreCompleto } });
+}
+
 export async function bootstrap(): Promise<void> {
-  store.set({ state: 'anonymous', user: null });
+  await refresh();
 }
 
-export async function login(_input: LoginInput): Promise<void> {
-  throw pending();
+export function login(input: LoginInput): Promise<IdentityMfaChallenge | undefined> {
+  return serialize(async () => {
+    const data = await post('login', input);
+    const { identityLoginResultSchema } = await import('@pf/contracts/identity');
+    const result = identityLoginResultSchema.parse(data);
+    if ('mfaRequired' in result) return result;
+    setAccess(result);
+    return undefined;
+  });
 }
 
-export async function logout(): Promise<void> {
-  throw pending();
+export function logout(): Promise<void> {
+  return serialize(async () => {
+    try {
+      const data = await post('logout');
+      const { identityLogoutSchema } = await import('@pf/contracts/identity');
+      identityLogoutSchema.parse(data);
+    } finally {
+      setAccess(null);
+    }
+  });
 }
 
-/** Renueva el access token con la cookie; devuelve false si ya no hay sesión. */
-export async function refresh(): Promise<boolean> {
-  return false;
+export function refresh(): Promise<boolean> {
+  return refreshing ??= serialize(async () => {
+    try {
+      const data = await post('refresh');
+      // Visitors without a session do not need the Identity validators in the initial bundle.
+      const { identityAccessSchema } = await import('@pf/contracts/identity');
+      setAccess(identityAccessSchema.parse(data));
+      return true;
+    } catch {
+      setAccess(null);
+      return false;
+    }
+  }).finally(() => { refreshing = undefined; });
 }
 
-/** Access token en memoria. Nunca se persiste en localStorage ni en la URL. */
 export function accessToken(): string | null {
-  return null;
+  return token;
 }

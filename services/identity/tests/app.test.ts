@@ -38,6 +38,27 @@ describe('servicio identity', () => {
     expect((await app.inject('/api/identity/docs/json')).json().info.title).toContain('Identity');
   });
 
+  it('publica las mismas restricciones de roles y separa el desafío MFA del acceso', async () => {
+    const { components } = await loadOpenApi(openApiFile);
+    const schemas = components?.schemas;
+    const roles = { $ref: '#/components/schemas/IdentityRoles' };
+    expect(schemas?.IdentityRoles).toEqual({
+      oneOf: [
+        { type: 'array', maxItems: 2, uniqueItems: true, items: { type: 'string', enum: ['COMPRADOR', 'VENDEDOR'] } },
+        { type: 'array', minItems: 1, maxItems: 1, items: { type: 'string', enum: ['VERIFICADOR', 'ADMIN_SUBASTAS', 'AUDITOR'] } },
+      ],
+    });
+    expect(schemas?.UserSelf).toMatchObject({ properties: { roles } });
+    expect(schemas?.UserSummary).toMatchObject({ properties: { roles } });
+    expect(schemas?.AccountRoles).toMatchObject({ properties: { roles: { allOf: [roles, { type: 'array', minItems: 1 }] } } });
+    expect(schemas?.ProfilePatch).toMatchObject({ minProperties: 1 });
+    expect(schemas?.LoginResult).toEqual({
+      oneOf: [{ $ref: '#/components/schemas/Access' }, { $ref: '#/components/schemas/MfaChallenge' }],
+    });
+    expect(schemas?.MfaChallenge).toMatchObject({ required: ['mfaRequired', 'challengeId'], additionalProperties: false });
+    expect(schemas?.MfaChallenge).not.toHaveProperty('properties.accessToken');
+  });
+
   // Eliminar cuando el servicio ya no tenga rutas pendientes.
   it('responde 501 en las rutas pendientes y no las admite en producción', async () => {
     const response = await app.inject({ method: 'POST', url: '/api/identity/auth/register' });
