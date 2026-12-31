@@ -2,52 +2,570 @@
 paths:
   /api/commercial/auctions:
     get:
-      tags: [auctions]
+      tags: [ auctions ]
       summary: Listar subastas
       x-owner: Antony
       x-milestone: A3
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/AuctionBaseView"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "501": { description: Pendiente de implementación }
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 100
+        - name: category
+          in: query
+          schema:
+            type: string
+            maxLength: 60
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - BORRADOR
+              - PROGRAMADA
+              - ACTIVA
+              - SUSPENDIDA
+              - CERRADA_SIN_OFERTAS
+              - ADJUDICADA
+              - PENDIENTE_PAGO
+              - PAGADA
+              - CANCELADA
+              - FINALIZADA
     post:
-      tags: [auctions]
+      tags: [ auctions ]
       summary: Crear subasta
       x-owner: Antony
       x-milestone: A3
       responses:
-        '501': { description: Pendiente de implementación }
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/AuctionBaseView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuctionCreate"
   /api/commercial/auctions/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     get:
-      tags: [auctions]
+      tags: [ auctions ]
       summary: Detalle compuesto con Identity
       x-owner: Antony
       x-milestone: A3
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Resultado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/AuctionBaseView"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501": { description: Pendiente de implementación }
   /api/commercial/auctions/{id}/actions:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     post:
-      tags: [auctions]
+      tags: [ auctions ]
       summary: Publicar, suspender, reanudar o cancelar
       x-owner: Antony
       x-milestone: A3
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/AuctionBaseView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuctionAction"
   /api/commercial/my/auctions:
     get:
-      tags: [auctions]
+      tags: [ auctions ]
       summary: Subastas propias
       x-owner: Antony
       x-milestone: A3
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/AuctionBaseView"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 100
+        - name: category
+          in: query
+          schema:
+            type: string
+            maxLength: 60
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - BORRADOR
+              - PROGRAMADA
+              - ACTIVA
+              - SUSPENDIDA
+              - CERRADA_SIN_OFERTAS
+              - ADJUDICADA
+              - PENDIENTE_PAGO
+              - PAGADA
+              - CANCELADA
+              - FINALIZADA
   /api/commercial/admin/auctions:
     get:
-      tags: [auctions]
+      tags: [ auctions ]
       summary: Gestión de subastas
       x-owner: Antony
       x-milestone: A3
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/AuctionBaseView"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 100
+        - name: category
+          in: query
+          schema:
+            type: string
+            maxLength: 60
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - BORRADOR
+              - PROGRAMADA
+              - ACTIVA
+              - SUSPENDIDA
+              - CERRADA_SIN_OFERTAS
+              - ADJUDICADA
+              - PENDIENTE_PAGO
+              - PAGADA
+              - CANCELADA
+              - FINALIZADA
+components:
+  schemas:
+    AuctionCreate:
+      type: object
+      properties:
+        articleId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        startingPrice:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        minIncrement:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        opensAt:
+          type: string
+          format: date-time
+        closesAt:
+          type: string
+          format: date-time
+        paymentHours:
+          default: 48
+          type: integer
+          minimum: 1
+          maximum: 720
+        buyerFee:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        sellerCommission:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        deliveryTerms:
+          type: string
+          minLength: 3
+          maxLength: 2000
+        publish:
+          default: false
+          type: boolean
+      required:
+        - articleId
+        - startingPrice
+        - minIncrement
+        - opensAt
+        - closesAt
+        - buyerFee
+        - sellerCommission
+        - deliveryTerms
+      additionalProperties: false
+    AuctionAction:
+      oneOf:
+        - type: object
+          properties:
+            action:
+              type: string
+              const: PUBLISH
+          required:
+            - action
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: SUSPEND
+            reason:
+              type: string
+              minLength: 3
+              maxLength: 500
+          required:
+            - action
+            - reason
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: RESUME
+            reason:
+              type: string
+              minLength: 3
+              maxLength: 500
+            closesAt:
+              type: string
+              format: date-time
+          required:
+            - action
+            - reason
+            - closesAt
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: CANCEL
+            reason:
+              type: string
+              minLength: 3
+              maxLength: 500
+          required:
+            - action
+            - reason
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: REAPPROVE
+            reason:
+              type: string
+              minLength: 3
+              maxLength: 500
+            articleVersion:
+              type: integer
+              minimum: 1
+          required:
+            - action
+            - reason
+            - articleVersion
+          additionalProperties: false
+    AuctionBaseView:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        status:
+          type: string
+          enum:
+            - BORRADOR
+            - PROGRAMADA
+            - ACTIVA
+            - SUSPENDIDA
+            - CERRADA_SIN_OFERTAS
+            - ADJUDICADA
+            - PENDIENTE_PAGO
+            - PAGADA
+            - CANCELADA
+            - FINALIZADA
+        opensAt:
+          type: string
+          format: date-time
+        closesAt:
+          type: string
+          format: date-time
+        serverNow:
+          type: string
+          format: date-time
+        startingPrice:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        minIncrement:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        minNextBid:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        bidCount:
+          type: integer
+          minimum: 0
+        version:
+          type: integer
+          minimum: 1
+        sellerAlias:
+          type: string
+          minLength: 1
+          maxLength: 60
+        winnerAlias:
+          type: string
+          minLength: 1
+          maxLength: 60
+        buyerFee:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        sellerCommission:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        paymentHours:
+          type: integer
+          minimum: 1
+        deliveryTerms:
+          type: string
+        permissions:
+          type: object
+          properties:
+            canBid:
+              type: boolean
+            canChat:
+              type: boolean
+            canManage:
+              type: boolean
+          required:
+            - canBid
+            - canChat
+            - canManage
+          additionalProperties: false
+      required:
+        - id
+        - status
+        - opensAt
+        - closesAt
+        - serverNow
+        - startingPrice
+        - minIncrement
+        - minNextBid
+        - bidCount
+        - version
+        - sellerAlias
+        - buyerFee
+        - paymentHours
+        - deliveryTerms
+        - permissions
+      additionalProperties: false

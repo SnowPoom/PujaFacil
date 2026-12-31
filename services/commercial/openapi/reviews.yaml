@@ -2,46 +2,339 @@
 paths:
   /api/commercial/reviews:
     post:
-      tags: [reviews]
+      tags: [ reviews ]
       summary: Asignar verificador
       x-owner: Antony
       x-milestone: A2
       responses:
-        '501': { description: Pendiente de implementación }
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/Review"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewCreate"
     get:
-      tags: [reviews]
+      tags: [ reviews ]
       summary: Listar revisiones
       x-owner: Antony
       x-milestone: A2
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Review"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: scope
+          in: query
+          schema:
+            default: assigned
+            type: string
+            enum:
+              - assigned
+              - admin
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - PENDIENTE
+              - APROBADO
+              - RECHAZADO
+              - REQUIERE_CORRECCIONES
   /api/commercial/reviews/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     get:
-      tags: [reviews]
+      tags: [ reviews ]
       summary: Consultar expediente
       x-owner: Antony
       x-milestone: A2
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Resultado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/Review"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
   /api/commercial/reviews/{id}/decision:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     post:
-      tags: [reviews]
+      tags: [ reviews ]
       summary: Registrar decisión
       x-owner: Antony
       x-milestone: A2
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/Review"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewDecision"
   /api/commercial/articles/{id}/reviews:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     get:
-      tags: [reviews]
+      tags: [ reviews ]
       summary: Historial de revisiones
       x-owner: Antony
       x-milestone: A2
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Historial permitido
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ReviewHistoryItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+components:
+  schemas:
+    ReviewCreate:
+      type: object
+      properties:
+        articleId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        verifierId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        articleVersion:
+          type: integer
+          minimum: 1
+      required:
+        - articleId
+        - verifierId
+        - articleVersion
+      additionalProperties: false
+    ReviewDecision:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - APROBADO
+            - RECHAZADO
+            - REQUIERE_CORRECCIONES
+        comments:
+          type: string
+          minLength: 3
+          maxLength: 2000
+        articleVersion:
+          type: integer
+          minimum: 1
+      required:
+        - status
+        - comments
+        - articleVersion
+      additionalProperties: false
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        articleId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        articleVersion:
+          type: integer
+          minimum: 1
+        verifierId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        status:
+          type: string
+          enum:
+            - PENDIENTE
+            - APROBADO
+            - RECHAZADO
+            - REQUIERE_CORRECCIONES
+        comments:
+          type: string
+        assignedAt:
+          type: string
+          format: date-time
+        decidedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - articleId
+        - articleVersion
+        - verifierId
+        - status
+        - assignedAt
+      additionalProperties: false
+    ReviewHistoryItem:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        articleVersion:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+          enum:
+            - PENDIENTE
+            - APROBADO
+            - RECHAZADO
+            - REQUIERE_CORRECCIONES
+        comments:
+          type: string
+        assignedAt:
+          type: string
+          format: date-time
+        decidedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - articleVersion
+        - status
+        - assignedAt
+      additionalProperties: false

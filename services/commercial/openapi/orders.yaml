@@ -2,37 +2,380 @@
 paths:
   /api/commercial/orders:
     get:
-      tags: [orders]
+      tags: [ orders ]
       summary: Órdenes propias
       x-owner: Antony
       x-milestone: A4
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/OrderView"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - PENDIENTE
+              - EN_PROCESO
+              - CONFIRMADO
+              - FALLIDO
+              - VENCIDO
+              - REEMBOLSADO
+              - ANULADO
   /api/commercial/orders/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     get:
-      tags: [orders]
+      tags: [ orders ]
       summary: Detalle de orden
       x-owner: Antony
       x-milestone: A4
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Resultado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/OrderView"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
   /api/commercial/admin/orders:
     get:
-      tags: [orders]
+      tags: [ orders ]
       summary: Gestión de órdenes
       x-owner: Antony
       x-milestone: A4
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/OrderView"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - PENDIENTE
+              - EN_PROCESO
+              - CONFIRMADO
+              - FALLIDO
+              - VENCIDO
+              - REEMBOLSADO
+              - ANULADO
   /api/commercial/orders/{id}/actions:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     post:
-      tags: [orders]
+      tags: [ orders ]
       summary: Anular adjudicación o resubastar
       x-owner: Antony
       x-milestone: A4
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/OrderActionResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderAction"
+components:
+  schemas:
+    OrderAction:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+            - CANCEL_AWARD
+            - REAUCTION
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 500
+      required:
+        - action
+        - reason
+      additionalProperties: false
+    OrderView:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        auctionId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        amount:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+        currency:
+          type: string
+          const: USD
+        dueAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+            - PENDIENTE
+            - EN_PROCESO
+            - CONFIRMADO
+            - FALLIDO
+            - VENCIDO
+            - REEMBOLSADO
+            - ANULADO
+        buyerFee:
+          type: string
+          pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+      required:
+        - id
+        - auctionId
+        - amount
+        - currency
+        - dueAt
+        - status
+        - buyerFee
+      additionalProperties: false
+    AwardView:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        auctionId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        status:
+          type: string
+          enum:
+            - ADJUDICADA
+            - CANCELADA
+            - COMPLETADA
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - auctionId
+        - status
+        - createdAt
+      additionalProperties: false
+    OrderActionResult:
+      type: object
+      properties:
+        order:
+          type: object
+          properties:
+            id:
+              type: string
+              minLength: 1
+              maxLength: 64
+            auctionId:
+              type: string
+              minLength: 1
+              maxLength: 64
+            amount:
+              type: string
+              pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+            currency:
+              type: string
+              const: USD
+            dueAt:
+              type: string
+              format: date-time
+            status:
+              type: string
+              enum:
+                - PENDIENTE
+                - EN_PROCESO
+                - CONFIRMADO
+                - FALLIDO
+                - VENCIDO
+                - REEMBOLSADO
+                - ANULADO
+            buyerFee:
+              type: string
+              pattern: ^(0|[1-9]\d{0,9})\.\d{2}$
+          required:
+            - id
+            - auctionId
+            - amount
+            - currency
+            - dueAt
+            - status
+            - buyerFee
+          additionalProperties: false
+        award:
+          type: object
+          properties:
+            id:
+              type: string
+              minLength: 1
+              maxLength: 64
+            auctionId:
+              type: string
+              minLength: 1
+              maxLength: 64
+            status:
+              type: string
+              enum:
+                - ADJUDICADA
+                - CANCELADA
+                - COMPLETADA
+            createdAt:
+              type: string
+              format: date-time
+          required:
+            - id
+            - auctionId
+            - status
+            - createdAt
+          additionalProperties: false
+      required:
+        - order
+        - award
+      additionalProperties: false

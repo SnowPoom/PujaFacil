@@ -17,3 +17,44 @@ x-fragments:
   - openapi/fulfillment.yaml
   - openapi/reports.yaml
 paths: {}
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    ApiFailure:
+      type: object
+      required: [ok, error]
+      properties:
+        ok: { const: false }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+  responses:
+    BadRequest:
+      description: Datos no válidos
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiFailure' }
+    Unauthorized:
+      description: Sesión ausente o vencida
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiFailure' }
+    Forbidden:
+      description: Sin permiso
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiFailure' }
+    NotFound:
+      description: Recurso inexistente o no accesible
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiFailure' }
+    Conflict:
+      description: El estado o la versión cambió
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiFailure' }
