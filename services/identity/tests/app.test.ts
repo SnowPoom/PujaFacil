@@ -61,7 +61,7 @@ describe('servicio identity', () => {
 
   // Eliminar cuando el servicio ya no tenga rutas pendientes.
   it('responde 501 en las rutas pendientes y no las admite en producción', async () => {
-    const response = await app.inject({ method: 'POST', url: '/api/identity/auth/register' });
+    const response = await app.inject({ method: 'POST', url: '/api/identity/auth/login' });
     expect(response.statusCode).toBe(501);
     const config = { ...loadServiceConfig('identity', env), allowPendingRoutes: false };
     const database = createDatabase(config.databaseUrl);

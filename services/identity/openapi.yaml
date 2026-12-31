@@ -12,6 +12,7 @@ paths:
     post:
       tags: [ auth ]
       summary: Registrar cuenta (multipart)
+      description: Registra la cuenta en estado PENDIENTE. El documento queda cifrado y permanece en cuarentena si el escáner no está disponible.
       x-owner: Christian
       x-milestone: C1
       responses:
@@ -25,7 +26,6 @@ paths:
                 properties:
                   ok: { const: true }
                   data: { $ref: '#/components/schemas/Registered' }
-        '501': { $ref: '#/components/responses/Pending' }
         default: { $ref: '#/components/responses/Error' }
       requestBody:
         required: true
@@ -258,7 +258,7 @@ paths:
       tags: [ profile ]
       summary: Consultar cuenta propia
       x-owner: Christian
-      x-milestone: C2
+      x-milestone: C1
       responses:
         '200':
           description: Operación completada
@@ -270,15 +270,15 @@ paths:
                 properties:
                   ok: { const: true }
                   data: { $ref: '#/components/schemas/UserSelf' }
-        '501': { $ref: '#/components/responses/Pending' }
         default: { $ref: '#/components/responses/Error' }
       security:
         - bearer: []
     patch:
       tags: [ profile ]
-      summary: Actualizar teléfono o dirección
+      summary: Actualizar contacto propio o sustituir el documento
+      description: La sustitución documental vuelve a dejar la cuenta pendiente e invalida sus sesiones. El contacto verificado requiere confirmación para cambiar.
       x-owner: Christian
-      x-milestone: C2
+      x-milestone: C1
       responses:
         '200':
           description: Operación completada
@@ -290,13 +290,14 @@ paths:
                 properties:
                   ok: { const: true }
                   data: { $ref: '#/components/schemas/UserSelf' }
-        '501': { $ref: '#/components/responses/Pending' }
         default: { $ref: '#/components/responses/Error' }
       requestBody:
         required: true
         content:
           application/json:
             schema: { $ref: '#/components/schemas/ProfilePatch' }
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/ProfileDocumentPatch' }
       security:
         - bearer: []
   /api/identity/me/mfa/enroll:
@@ -770,6 +771,14 @@ components:
       type: object
       minProperties: 1
       properties:
+        telefono: { type: string, minLength: 7, maxLength: 25, pattern: '^\+?[\d ()-]+$' }
+        direccion: { type: string, minLength: 3, maxLength: 250 }
+      additionalProperties: false
+    ProfileDocumentPatch:
+      type: object
+      required: [ identidad ]
+      properties:
+        identidad: { type: string, format: binary, description: 'JPEG, PNG o WebP hasta 10 MiB o PDF hasta 20 MiB.' }
         telefono: { type: string, minLength: 7, maxLength: 25, pattern: '^\+?[\d ()-]+$' }
         direccion: { type: string, minLength: 3, maxLength: 250 }
       additionalProperties: false

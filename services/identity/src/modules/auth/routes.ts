@@ -2,9 +2,6 @@ import { registerPending } from '@pf/server';
 import type { FastifyInstance } from 'fastify';
 
 export function registerAuthRoutes(app: FastifyInstance): void {
-  registerPending(app, { owner: 'Christian', milestone: 'C1' }, [
-    'POST /api/identity/auth/register',
-  ]);
   registerPending(app, { owner: 'Christian', milestone: 'C2' }, [
     'POST /api/identity/auth/login',
     'POST /api/identity/auth/mfa/verify',
