@@ -28,27 +28,34 @@ export async function reconcileIdentityDocuments(database: Database, config: Ide
     for (const document of documents) {
       after = document.id;
       let next: 'COMPROMETIDO' | 'DISPONIBLE' | 'RECHAZADO' | undefined;
-      if (!await config.storage.exists(document.storageKey)) {
-        next = 'COMPROMETIDO';
-      } else if (document.status === 'CUARENTENA' && config.scanConfigured) {
-        const encryption = config.encryption();
-        const stored = await config.storage.read(document.storageKey).catch((error: unknown) => {
+      let reasonCode: 'FILE_MISSING' | 'INTEGRITY_FAILED' | 'MALWARE_DETECTED' | undefined;
+      const stored = await config.storage.exists(document.storageKey)
+        ? await config.storage.read(document.storageKey).catch((error: unknown) => {
           if (isMissingFile(error)) return null;
           throw error;
-        });
-        // A bad tag, wrong AAD or mismatched digest must prevent promotion from quarantine.
+        })
+        : null;
+      if (stored === null) {
+        next = 'COMPROMETIDO';
+        reasonCode = 'FILE_MISSING';
+      } else {
+        const encryption = config.encryption();
         let bytes: Buffer | undefined;
         try {
-          if (stored !== null) bytes = encryption.decrypt(stored, documentContext(document.userId, document.id, document.version));
+          bytes = encryption.decrypt(stored, documentContext(document.userId, document.id, document.version));
         } catch {
           // A malformed envelope is treated as compromised without printing its contents.
         }
         if (!bytes || documentHash(bytes) !== document.hash) {
           next = 'COMPROMETIDO';
-        } else {
+          reasonCode = 'INTEGRITY_FAILED';
+        } else if (document.status === 'CUARENTENA' && config.scanConfigured) {
           const scan = await config.scan(bytes);
           if (scan === 'clean') next = 'DISPONIBLE';
-          if (scan === 'infected') next = 'RECHAZADO';
+          if (scan === 'infected') {
+            next = 'RECHAZADO';
+            reasonCode = 'MALWARE_DETECTED';
+          }
         }
       }
       if (!next) continue;
@@ -59,11 +66,15 @@ export async function reconcileIdentityDocuments(database: Database, config: Ide
           data: { status },
         });
         if (change.count === 0) return false;
-        await appendAuditEvent(tx, {
-          source: 'identity', resourceId: document.id, resourceType: 'IdentityDocument', correlationId: randomUUID(),
-          action: status === 'COMPROMETIDO' ? 'TAMPER' : status === 'RECHAZADO' ? 'FILE_REJECTED' : 'FILE_UPLOADED',
-          result: status === 'COMPROMETIDO' ? 'ERROR' : status === 'RECHAZADO' ? 'DENEGADO' : 'EXITO',
-        });
+        // Promotion changes the verdict of an existing upload. Audit each upload only at creation.
+        if (status !== 'DISPONIBLE') {
+          await appendAuditEvent(tx, {
+            source: 'identity', resourceId: document.id, resourceType: 'IdentityDocument', correlationId: randomUUID(),
+            action: status === 'COMPROMETIDO' ? 'TAMPER' : 'FILE_REJECTED',
+            result: status === 'COMPROMETIDO' ? 'ERROR' : 'DENEGADO',
+            ...(reasonCode ? { reasonCode } : {}),
+          });
+        }
         return true;
       });
       if (applied) result[status === 'COMPROMETIDO' ? 'compromised' : status === 'RECHAZADO' ? 'rejected' : 'available']++;

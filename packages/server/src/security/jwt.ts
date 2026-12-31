@@ -38,9 +38,9 @@ const publicJwks = z.strictObject({
 });
 
 /** Identity can validate its own access tokens against mounted public keys without calling itself. */
-export function localIdentityJwks(file?: string): JWTVerifyGetKey {
+export function localIdentityJwks(file?: string) {
   let keySet: Promise<ReturnType<typeof createLocalJWKSet>> | undefined;
-  return async (header, token) => {
+  const load = async () => {
     if (!file) throw identityUnavailable();
     keySet ??= readFile(file, 'utf8')
       .then((json) => createLocalJWKSet(publicJwks.parse(JSON.parse(json) as unknown)))
@@ -48,9 +48,10 @@ export function localIdentityJwks(file?: string): JWTVerifyGetKey {
         keySet = undefined;
         throw identityUnavailable();
       });
-    const getKey = await keySet;
-    return getKey(header, token);
+    return keySet;
   };
+  const getKey: JWTVerifyGetKey = async (header, token) => (await load())(header, token);
+  return Object.assign(getKey, { checkReady: async () => { await load(); } });
 }
 
 export function identityJwks(client: ReturnType<typeof serviceClient>): JWTVerifyGetKey {

@@ -108,6 +108,24 @@ afterAll(async () => {
 });
 
 describe('cuentas y documentos de Identity con PostgreSQL', () => {
+  it('exige claves, JWKS y almacenamiento disponible incluso con PostgreSQL listo', async () => {
+    expect((await app.inject('/ready')).statusCode).toBe(200);
+    const unreadable = join(workspace, 'montaje-ausente');
+    const notReady = await buildApp({
+      config, database: createDatabase(databaseUrl), broker: null,
+      environment: { ...env, IDENTITY_EMAIL_LOOKUP_KEY_FILE: unreadable, IDENTITY_ACCESS_JWKS_FILE: unreadable },
+    });
+    try {
+      const response = await notReady.inject('/ready');
+      expect(response.statusCode).toBe(503);
+      expect(response.json().error.message).toContain('identityKeys');
+      expect(response.json().error.message).toContain('identityJwks');
+      expect(response.body).not.toContain(unreadable);
+    } finally {
+      await notReady.close();
+    }
+  });
+
   it('registra PNG y PDF con datos cifrados, sales distintas y evidencia transaccional', async () => {
     const inputs = [fields(), fields({ cedula: '9000000002', roles: '["COMPRADOR"]' })];
     const responses = await Promise.all(inputs.map((value, index) => register(value, index === 0 ? png : demoIdentityDocument())));
@@ -128,7 +146,14 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
       expect(documentHash(bytes)).toBe(file.hash);
       expect(encryption.decrypt(user.cedulaEncrypted, [user.id, 'cedula']).toString()).toBe(value.cedula);
       const events = await database.outboxEvent.findMany({ where: { correlationId: responses[index]?.headers['x-request-id'] as string } });
-      expect(events.map((event) => event.type).sort()).toEqual(['identity.account.changed', 'security.audit.recorded']);
+      expect(events).toHaveLength(3);
+      expect(events).toEqual(expect.arrayContaining([
+        expect.objectContaining({ type: 'identity.account.changed' }),
+        expect.objectContaining({ type: 'security.audit.recorded', payload: expect.objectContaining({ action: 'ACCOUNT_REGISTERED' }) }),
+        expect.objectContaining({ type: 'security.audit.recorded', payload: expect.objectContaining({
+          action: 'FILE_UPLOADED', resourceType: 'IdentityDocument', resourceId: file.id, result: 'EXITO',
+        }) }),
+      ]));
       const persisted = JSON.stringify({ user, events, stored });
       for (const secret of [value.email, value.password, value.cedula, value.telefono, value.direccion, value.nombreCompleto, png.filename]) {
         expect(persisted).not.toContain(secret);
@@ -143,12 +168,36 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
     for (const values of [
       fields({ acceptTerms: 'false' }), fields({ termsVersion: 'anterior' }), fields({ roles: '["ADMIN_SUBASTAS"]' }),
       fields({ roles: '["COMPRADOR","COMPRADOR"]' }),
+      fields({ roles: '["VENDEDOR","AUDITOR"]' }), fields({ roles: '["VERIFICADOR","ADMIN_SUBASTAS"]' }),
     ]) {
       expect((await register(values, png)).statusCode).toBe(400);
     }
     expect((await register(fields())).statusCode).toBe(400);
     expect((await register(fields(), { ...png, bytes: Buffer.from('no es una imagen') })).statusCode).toBe(400);
     expect((await register(fields(), { ...png, filename: '../documento.png' })).statusCode).toBe(400);
+  });
+
+  it('audita el rechazo de contenido y el límite multipart sin persistir cuenta ni archivo', async () => {
+    const before = await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '');
+    const encryption = identityAccountsConfig(env).encryption();
+    for (const [bytes, statusCode, reasonCode] of [
+      [Buffer.from('contenido ficticio no válido'), 400, 'INVALID_FILE'],
+      [Buffer.alloc(20 * 1024 * 1024 + 1), 413, 'PAYLOAD_TOO_LARGE'],
+    ] as const) {
+      const input = fields();
+      const response = await register(input, { ...png, bytes });
+      expect(response.statusCode).toBe(statusCode);
+      expect(await database.user.count({ where: { emailLookup: encryption.emailLookup(input.email) } })).toBe(0);
+      const events = await database.outboxEvent.findMany({ where: { correlationId: response.headers['x-request-id'] as string } });
+      expect(events).toHaveLength(1);
+      expect(events[0]).toMatchObject({
+        type: 'security.audit.recorded',
+        payload: { action: 'FILE_REJECTED', resourceType: 'IdentityDocument', result: 'DENEGADO', reasonCode },
+      });
+      expect(JSON.stringify(events)).not.toContain(input.email);
+      expect(JSON.stringify(events)).not.toContain(png.filename);
+    }
+    expect((await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '')).sort()).toEqual(before.sort());
   });
 
   it('compensa un conflicto de BD y conserva un único registro y archivo al reintentar', async () => {
@@ -163,6 +212,32 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
     expect((await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '')).length).toBe(before + 1);
   });
 
+  it('revierte el alta y limpia el archivo si el outbox no puede confirmar la auditoría', async () => {
+    const before = (await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '')).sort();
+    const uploadInput = fields();
+    const rejectionInput = fields();
+    await database.$executeRaw`ALTER TABLE "OutboxEvent"
+      ADD CONSTRAINT "test_no_file_audit" CHECK ("payload"->>'action' NOT IN ('FILE_UPLOADED', 'FILE_REJECTED')) NOT VALID`;
+    try {
+      const failedUpload = await register(uploadInput, png);
+      expect(failedUpload.statusCode).toBe(503);
+      expect(failedUpload.json().error.code).toBe('REGISTRATION_UNAVAILABLE');
+      const failedRejection = await register(rejectionInput, { ...png, bytes: Buffer.from('documento ficticio inválido') });
+      expect(failedRejection.statusCode).toBe(503);
+      expect(failedRejection.json().error.code).toBe('AUDIT_UNAVAILABLE');
+      const encryption = identityAccountsConfig(env).encryption();
+      expect(await database.user.count({
+        where: { emailLookup: { in: [uploadInput, rejectionInput].map((input) => encryption.emailLookup(input.email)) } },
+      })).toBe(0);
+      expect(await database.outboxEvent.count({ where: { correlationId: {
+        in: [failedUpload, failedRejection].map((response) => response.headers['x-request-id'] as string),
+      } } })).toBe(0);
+      expect((await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '')).sort()).toEqual(before);
+    } finally {
+      await database.$executeRaw`ALTER TABLE "OutboxEvent" DROP CONSTRAINT "test_no_file_audit"`;
+    }
+  });
+
   it('no persiste usuarios ni eventos si el almacenamiento falla y admite el reintento', async () => {
     const blockedPath = join(workspace, 'archivo-en-lugar-de-directorio');
     await writeFile(blockedPath, 'fixture');
@@ -172,6 +247,9 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
     });
     const input = fields();
     try {
+      const readiness = await target.inject('/ready');
+      expect(readiness.statusCode).toBe(503);
+      expect(readiness.json().error.message).toContain('identityDocuments');
       const failed = await register(input, png, target);
       expect(failed.statusCode).toBe(503);
       const emailLookup = identityAccountsConfig(env).encryption().emailLookup(input.email);
@@ -186,7 +264,7 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
   it('aplica el resultado del escáner local y rechaza un documento identificado como no apto', async () => {
     const socketPath = process.platform === 'win32' ? '\\\\.\\pipe\\pf-c1-' + randomUUID() : join(workspace, 'scan.sock');
     const command = Buffer.from('zINSTREAM\0');
-    let verdict = 'stream: OK\0';
+    let verdict = (_bytes: Buffer) => 'stream: OK\0';
     const scanner = createServer((socket) => {
       let packet = Buffer.alloc(0);
       socket.on('data', (chunk: Buffer) => {
@@ -196,7 +274,7 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
         const end = command.length + 4 + length;
         if (packet.length < end + 4) return;
         const valid = packet.subarray(0, command.length).equals(command) && packet.readUInt32BE(end) === 0;
-        socket.end(valid ? verdict : 'stream: framing ERROR\0');
+        socket.end(valid ? verdict(packet.subarray(command.length + 4, end)) : 'stream: framing ERROR\0');
       });
     });
     await new Promise<void>((done, fail) => scanner.once('error', fail).listen(socketPath, done));
@@ -209,11 +287,39 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
       expect(accepted.statusCode).toBe(201);
       const document = await database.identityDocument.findFirstOrThrow({ where: { userId: accepted.json().data.id } });
       expect(document.status).toBe('DISPONIBLE');
-      verdict = 'stream: Fixture FOUND\0';
+      verdict = () => 'stream: Fixture FOUND\0';
       const rejected = fields();
-      expect((await register(rejected, png, target)).statusCode).toBe(400);
+      const before = (await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '')).length;
+      const response = await register(rejected, png, target);
+      expect(response.statusCode).toBe(400);
+      const events = await database.outboxEvent.findMany({ where: { correlationId: response.headers['x-request-id'] as string } });
+      expect(events).toHaveLength(1);
+      expect(events[0]).toMatchObject({ type: 'security.audit.recorded', payload: {
+        action: 'FILE_REJECTED', result: 'DENEGADO', reasonCode: 'MALWARE_DETECTED',
+      } });
+      expect((await readdir(env.IDENTITY_DOCUMENT_DIRECTORY ?? '')).length).toBe(before);
       const lookup = identityAccountsConfig(env).encryption().emailLookup(rejected.email);
       expect(await database.user.count({ where: { emailLookup: lookup } })).toBe(0);
+
+      const delayedPng = await register(fields(), png);
+      const delayedPdf = await register(fields(), demoIdentityDocument());
+      expect([delayedPng.statusCode, delayedPdf.statusCode]).toEqual([201, 201]);
+      verdict = (bytes) => bytes.subarray(0, 5).toString() === '%PDF-' ? 'stream: Fixture FOUND\0' : 'stream: OK\0';
+      const scannerConfig = identityAccountsConfig({ ...env, IDENTITY_CLAMAV_SOCKET: socketPath });
+      await reconcileIdentityDocuments(database, scannerConfig);
+      await reconcileIdentityDocuments(database, scannerConfig);
+      for (const [pending, status, actions] of [
+        [delayedPng, 'DISPONIBLE', ['FILE_UPLOADED']],
+        [delayedPdf, 'RECHAZADO', ['FILE_REJECTED', 'FILE_UPLOADED']],
+      ] as const) {
+        const file = await database.identityDocument.findFirstOrThrow({ where: { userId: pending.json().data.id } });
+        expect(file.status).toBe(status);
+        const outbox = await database.outboxEvent.findMany({ where: { aggregateId: file.id, type: 'security.audit.recorded' } });
+        expect(outbox).toHaveLength(actions.length);
+        for (const action of actions) {
+          expect(outbox.map((event) => event.payload)).toContainEqual(expect.objectContaining({ action }));
+        }
+      }
     } finally {
       await target.close();
       await new Promise<void>((done) => scanner.close(() => done()));
@@ -246,6 +352,16 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
     expect(confirmation.json().error.code).toBe('CONTACT_CONFIRMATION_REQUIRED');
 
     const replacement = multipart({}, demoIdentityDocument());
+    const rejected = multipart({}, { ...png, bytes: Buffer.from('documento inválido') });
+    const rejection = await app.inject({
+      url, method: 'PATCH', payload: rejected.payload, headers: { ...rejected.headers, authorization: session.authorization },
+    });
+    expect(rejection.statusCode).toBe(400);
+    const rejectedEvents = await database.outboxEvent.findMany({ where: { correlationId: rejection.headers['x-request-id'] as string } });
+    expect(rejectedEvents).toHaveLength(1);
+    expect(rejectedEvents[0]?.payload).toMatchObject({ actorId: id, action: 'FILE_REJECTED', reasonCode: 'INVALID_FILE' });
+    expect(await database.identityDocument.count({ where: { userId: id } })).toBe(1);
+
     const updated = await app.inject({
       url, method: 'PATCH', payload: replacement.payload, headers: { ...replacement.headers, authorization: session.authorization },
     });
@@ -253,6 +369,13 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
     expect(updated.json().data.status).toBe('PENDIENTE');
     expect(await database.identityDocument.findMany({ where: { userId: id }, orderBy: { version: 'asc' }, select: { version: true } }))
       .toEqual([{ version: 1 }, { version: 2 }]);
+    const version = await database.identityDocument.findFirstOrThrow({ where: { userId: id, version: 2 } });
+    const audit = await database.outboxEvent.findMany({ where: { aggregateId: version.id, type: 'security.audit.recorded' } });
+    expect(audit.map((event) => event.payload)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ action: 'IDENTITY_DOCUMENT_REPLACED' }),
+      expect.objectContaining({ action: 'FILE_UPLOADED', actorId: id, resourceId: version.id }),
+    ]));
+    expect(audit).toHaveLength(2);
     expect(await database.refreshSession.findUniqueOrThrow({ where: { id: session.sid } })).toMatchObject({ revokedAt: expect.any(Date) });
     expect((await app.inject({ url, headers })).statusCode).toBe(401);
   });
@@ -270,6 +393,26 @@ describe('cuentas y documentos de Identity con PostgreSQL', () => {
     expect(sweep).toMatchObject({ removed: 1, compromised: 1 });
     expect(await accounts.storage.exists(orphan)).toBe(false);
     expect(await database.identityDocument.findUniqueOrThrow({ where: { id: document.id } })).toMatchObject({ status: 'COMPROMETIDO' });
+    const audit = await database.outboxEvent.findMany({ where: { aggregateId: document.id, type: 'security.audit.recorded' } });
+    expect(audit.map((event) => event.payload)).toContainEqual(expect.objectContaining({
+      action: 'TAMPER', result: 'ERROR', reasonCode: 'FILE_MISSING', resourceId: document.id,
+    }));
+  });
+
+  it('detecta una alteración aunque el documento esté disponible y no haya antivirus', async () => {
+    const response = await register(fields(), png);
+    expect(response.statusCode).toBe(201);
+    const document = await database.identityDocument.findFirstOrThrow({ where: { userId: response.json().data.id } });
+    await database.identityDocument.update({ where: { id: document.id }, data: { status: 'DISPONIBLE' } });
+    await writeFile(join(env.IDENTITY_DOCUMENT_DIRECTORY ?? '', document.storageKey), 'sobre alterado');
+    const accounts = identityAccountsConfig(env);
+    expect(await reconcileIdentityDocuments(database, accounts)).toMatchObject({ compromised: 1 });
+    expect(await reconcileIdentityDocuments(database, accounts)).toMatchObject({ compromised: 0 });
+    const audit = await database.outboxEvent.findMany({ where: { aggregateId: document.id, type: 'security.audit.recorded' } });
+    expect(audit).toHaveLength(2);
+    expect(audit.map((event) => event.payload)).toContainEqual(expect.objectContaining({
+      action: 'TAMPER', result: 'ERROR', reasonCode: 'INTEGRITY_FAILED', resourceId: document.id,
+    }));
   });
 
   it('siembra los IDs compartidos con documentos ficticios y MFA sin duplicar cuentas', async () => {

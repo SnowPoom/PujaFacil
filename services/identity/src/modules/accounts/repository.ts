@@ -49,6 +49,10 @@ export function createAccount(
       source: 'identity', actorId: user.id, resourceId: user.id, resourceType: 'User',
       action: 'ACCOUNT_REGISTERED', result: 'EXITO', correlationId,
     });
+    await appendAuditEvent(tx, {
+      source: 'identity', actorId: user.id, resourceId: document.id, resourceType: 'IdentityDocument',
+      action: 'FILE_UPLOADED', result: 'EXITO', correlationId,
+    });
     return user;
   });
 }
@@ -99,6 +103,10 @@ export function updateAccount(
       await appendAuditEvent(tx, {
         source: 'identity', actorId: actor.userId, resourceId: document.id, resourceType: 'IdentityDocument',
         action: 'IDENTITY_DOCUMENT_REPLACED', result: 'EXITO', correlationId,
+      });
+      await appendAuditEvent(tx, {
+        source: 'identity', actorId: actor.userId, resourceId: document.id, resourceType: 'IdentityDocument',
+        action: 'FILE_UPLOADED', result: 'EXITO', correlationId,
       });
     }
     return user;

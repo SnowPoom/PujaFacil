@@ -1,4 +1,4 @@
-import { lstat, mkdir, open, readFile, readdir, unlink } from 'node:fs/promises';
+import { lstat, mkdir, mkdtemp, open, readFile, readdir, rmdir, unlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
 
@@ -19,6 +19,11 @@ export function createDocumentStorage(root: string) {
     }
   };
   return {
+    async checkReady(): Promise<void> {
+      await mkdir(directory, { recursive: true, mode: 0o700 });
+      const probe = await mkdtemp(join(directory, '.ready-'));
+      await rmdir(probe);
+    },
     async write(key: string, envelope: string): Promise<void> {
       await mkdir(directory, { recursive: true, mode: 0o700 });
       // Open exclusively so compensation never removes an existing file on collision.

@@ -48,4 +48,15 @@ describe('protección de datos de Identity', () => {
     expect(strongPasswordSchema.safeParse('A'.repeat(14)).success).toBe(false);
     expect(strongPasswordSchema.safeParse(`${fixturePassword}${'🐋'.repeat(64)}`).success).toBe(false);
   });
+
+  it('rechaza contraseñas comunes con variantes, pero acepta frases Unicode hasta 64 caracteres', () => {
+    for (const password of ['Barcelona20272028!', 'Súper-Man_20272028!', 'Te amo mucho 3105', 'Hola mundo 20261230']) {
+      expect(strongPasswordSchema.safeParse(password).success).toBe(false);
+    }
+    expect(strongPasswordSchema.safeParse('Árboles bajo el hielo 🐋').success).toBe(true);
+    const boundary = 'Nubes de plata 🐋'.padEnd(65, 'x');
+    expect([...boundary]).toHaveLength(64);
+    expect(strongPasswordSchema.safeParse(boundary).success).toBe(true);
+    expect(strongPasswordSchema.safeParse(boundary + 'x').success).toBe(false);
+  });
 });

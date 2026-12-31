@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { userSelfSchema, type Actor, type IdentityProfilePatch, type IdentityRegistered, type UserSelf } from '@pf/contracts';
-import { HttpError } from '@pf/server';
+import { appendAuditEvent, HttpError } from '@pf/server';
 import type { FileUpload } from '@pf/server/security/files';
 import type { Database } from '../../infrastructure/prisma.js';
 import type { IdentityEncryption } from '../crypto/encryption.js';
@@ -25,7 +25,38 @@ function userSelf(user: AccountRow, encryption: IdentityEncryption): UserSelf {
 }
 
 export function createAccountsService(database: Database, config: IdentityAccountsConfig) {
+  async function recordRejectedDocument(
+    correlationId: string, reasonCode: 'INVALID_FILE' | 'PAYLOAD_TOO_LARGE' | 'MALWARE_DETECTED', actorId?: string,
+  ): Promise<void> {
+    try {
+      // No document row exists, so the rejection must commit independently of the account operation.
+      await database.$transaction((tx) => appendAuditEvent(tx, {
+        source: 'identity', resourceType: 'IdentityDocument', action: 'FILE_REJECTED', result: 'DENEGADO',
+        correlationId, reasonCode, ...(actorId ? { actorId } : {}),
+      }));
+    } catch {
+      throw new HttpError(503, 'AUDIT_UNAVAILABLE', 'No se pudo registrar el resultado de la revisión del documento.');
+    }
+  }
+
+  async function stageDocument(
+    userId: string, version: number, upload: FileUpload, encryption: IdentityEncryption, correlationId: string, actorId?: string,
+  ) {
+    try {
+      return await config.documents.stage(userId, version, upload, encryption);
+    } catch (error) {
+      if (error instanceof HttpError) {
+        const reason = error.code === 'FILE_REJECTED' ? 'MALWARE_DETECTED' : error.code;
+        if (reason === 'INVALID_FILE' || reason === 'PAYLOAD_TOO_LARGE' || reason === 'MALWARE_DETECTED') {
+          await recordRejectedDocument(correlationId, reason, actorId);
+        }
+      }
+      throw error;
+    }
+  }
+
   return {
+    recordRejectedDocument,
     async register(input: RegistrationFields, upload: FileUpload, correlationId: string): Promise<IdentityRegistered> {
       if (input.termsVersion !== config.termsVersion) {
         throw new HttpError(400, 'TERMS_VERSION_INVALID', 'Acepta la versión vigente de los términos de servicio.');
@@ -33,7 +64,7 @@ export function createAccountsService(database: Database, config: IdentityAccoun
       const encryption = config.encryption();
       const id = randomUUID();
       const passwordHash = await hashPassword(input.password);
-      const document = await config.documents.stage(id, 1, upload, encryption);
+      const document = await stageDocument(id, 1, upload, encryption, correlationId);
       try {
         await createAccount(database, {
           id, status: 'PENDIENTE', emailLookup: encryption.emailLookup(input.email), emailVerifiedAt: null,
@@ -74,7 +105,7 @@ export function createAccountsService(database: Database, config: IdentityAccoun
         ...(addressChanged ? { addressEncrypted: encryption.encrypt(direccion, [actor.userId, 'address']) } : {}),
       };
       const document = upload
-        ? await config.documents.stage(actor.userId, await nextDocumentVersion(database, actor.userId), upload, encryption)
+        ? await stageDocument(actor.userId, await nextDocumentVersion(database, actor.userId), upload, encryption, correlationId, actor.userId)
         : undefined;
       let updated: AccountRow;
       try {

@@ -44,11 +44,15 @@ export async function buildApp({ config, database, broker, environment = process
   });
 
   await registerOpenApi(app, openApiFile);
+  const accounts = identityAccountsConfig({ ...environment, NODE_ENV: config.env });
+  const jwks = localIdentityJwks(environment.IDENTITY_ACCESS_JWKS_FILE);
+  app.pf.addReadinessCheck('identityKeys', async () => { accounts.encryption(); });
+  app.pf.addReadinessCheck('identityDocuments', accounts.storage.checkReady);
+  app.pf.addReadinessCheck('identityJwks', jwks.checkReady);
   registerSecurity(app, {
-    jwtKey: localIdentityJwks(environment.IDENTITY_ACCESS_JWKS_FILE),
+    jwtKey: jwks,
     authorize: localSessionAuthorizer(database),
   });
-  const accounts = identityAccountsConfig({ ...environment, NODE_ENV: config.env });
   await registerAccountRoutes(app, createAccountsService(database, accounts));
   registerAuthRoutes(app);
   registerProfileRoutes(app);
