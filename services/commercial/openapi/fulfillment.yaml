@@ -2,49 +2,387 @@
 paths:
   /api/commercial/deliveries:
     get:
-      tags: [fulfillment]
+      tags: [ fulfillment ]
       summary: Listar entregas
       x-owner: Antony
       x-milestone: A5
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    type: object
+                    required:
+                      - items
+                      - total
+                      - page
+                      - pageSize
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/DeliveryView"
+                      total:
+                        type: integer
+                      page:
+                        type: integer
+                      pageSize:
+                        type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+            type: integer
+            minimum: 1
+        - name: pageSize
+          in: query
+          schema:
+            default: 20
+            type: integer
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - PENDIENTE_COORDINACION
+              - ENTREGA_PROGRAMADA
+              - ENTREGADO_CASA
+              - ENTREGADO_COMPRADOR
+              - INCIDENCIA
+              - COMPLETADO
   /api/commercial/deliveries/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     get:
-      tags: [fulfillment]
+      tags: [ fulfillment ]
       summary: Detalle de entrega
       x-owner: Antony
       x-milestone: A5
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Resultado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/DeliveryView"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
   /api/commercial/deliveries/{id}/actions:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     post:
-      tags: [fulfillment]
+      tags: [ fulfillment ]
       summary: Actualizar entrega
       x-owner: Antony
       x-milestone: A5
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/DeliveryView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeliveryAction"
   /api/commercial/deliveries/{id}/disputes:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     post:
-      tags: [fulfillment]
+      tags: [ fulfillment ]
       summary: Abrir disputa
       x-owner: Antony
       x-milestone: A5
       responses:
-        '501': { description: Pendiente de implementación }
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/DisputeView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DisputeReason"
   /api/commercial/disputes/{id}/resolve:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, maxLength: 64 } }
     post:
-      tags: [fulfillment]
+      tags: [ fulfillment ]
       summary: Resolver disputa
       x-owner: Antony
       x-milestone: A5
       responses:
-        '501': { description: Pendiente de implementación }
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - data
+                properties:
+                  ok:
+                    const: true
+                  data:
+                    $ref: "#/components/schemas/DisputeView"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "501": { description: Pendiente de implementación }
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DisputeReason"
+components:
+  schemas:
+    DeliveryAction:
+      oneOf:
+        - type: object
+          properties:
+            action:
+              type: string
+              const: PROGRAMAR
+            scheduledAt:
+              type: string
+              format: date-time
+          required:
+            - action
+            - scheduledAt
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: RECIBIR_CASA
+            receiptRef:
+              type: string
+              minLength: 1
+              maxLength: 120
+          required:
+            - action
+            - receiptRef
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: ENTREGAR_COMPRADOR
+            receiptRef:
+              type: string
+              minLength: 1
+              maxLength: 120
+          required:
+            - action
+            - receiptRef
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: COMPLETE
+          required:
+            - action
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: INCIDENCIA
+            reason:
+              type: string
+              minLength: 3
+              maxLength: 1000
+          required:
+            - action
+            - reason
+          additionalProperties: false
+        - type: object
+          properties:
+            action:
+              type: string
+              const: EXCEPCION_COORDINAR
+            reason:
+              type: string
+              minLength: 3
+              maxLength: 1000
+          required:
+            - action
+            - reason
+          additionalProperties: false
+    DisputeReason:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 1000
+      required:
+        - reason
+      additionalProperties: false
+    DeliveryView:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        reference:
+          type: string
+          minLength: 1
+          maxLength: 40
+        auctionId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        status:
+          type: string
+          enum:
+            - PENDIENTE_COORDINACION
+            - ENTREGA_PROGRAMADA
+            - ENTREGADO_CASA
+            - ENTREGADO_COMPRADOR
+            - INCIDENCIA
+            - COMPLETADO
+        scheduledAt:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+        receiptRef:
+          type: string
+          minLength: 1
+          maxLength: 120
+      required:
+        - id
+        - reference
+        - auctionId
+        - status
+        - scheduledAt
+      additionalProperties: false
+    DisputeView:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        deliveryId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        reason:
+          type: string
+        status:
+          type: string
+          enum:
+            - ABIERTA
+            - RESUELTA
+        createdAt:
+          type: string
+          format: date-time
+        resolvedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - deliveryId
+        - reason
+        - status
+        - createdAt
+      additionalProperties: false

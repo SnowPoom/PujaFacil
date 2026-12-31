@@ -3,13 +3,11 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { createDatabase } from '../../src/infrastructure/prisma.js';
 import type { AuctionStatus, ReviewStatus } from '../../generated/prisma/index.js';
 
-/** Reglas que la base de Commercial garantiza aunque falle la validación del servicio. */
 const database = createDatabase(process.env['TEST_DATABASE_URL'] ?? '');
 afterAll(() => database.$disconnect());
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Los CHECK no tienen código propio en Prisma: se reconocen por el nombre de la restricción. */
 const violatesCheck = (constraint: string) => ({ message: expect.stringContaining(constraint) });
 const DUPLICATE = { code: 'P2002' };
 const MISSING_REFERENCE = { code: 'P2003' };

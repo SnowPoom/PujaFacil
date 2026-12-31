@@ -11,7 +11,6 @@ datasource db {
   url      = env("COMMERCIAL_DATABASE_URL")
 }
 
-// Los estados coinciden con packages/contracts/src/common.ts.
 // Los CHECK y los índices parciales están en la migración commercial_domain: Prisma no puede expresarlos aquí.
 
 enum ArticleStatus {
@@ -25,7 +24,6 @@ enum ArticleStatus {
 }
 
 enum FileKind {
-  /// Valor del contrato común; Commercial lo rechaza porque esos documentos pertenecen a Identity.
   IDENTIDAD
   FOTO
   CERTIFICADO
@@ -101,7 +99,6 @@ enum DisputeStatus {
 
 model Article {
   id           String           @id @default(uuid())
-  /// Usuario de Identity.
   ownerId      String           @db.VarChar(64)
   title        String           @db.VarChar(100)
   description  String           @db.VarChar(2000)
@@ -135,7 +132,6 @@ model CommercialFile {
   signature        String?
   keyId            String?    @db.VarChar(64)
   approvedAt       DateTime?  @db.Timestamptz(3)
-  /// Aprobación incluida en el contenido firmado; hace falta para verificar la firma.
   approvedReviewId String?
   createdAt        DateTime   @default(now()) @db.Timestamptz(3)
   article          Article    @relation(fields: [articleId], references: [id], onDelete: Restrict)
@@ -149,7 +145,6 @@ model Review {
   id             String           @id @default(uuid())
   articleId      String
   articleVersion Int
-  /// Usuario de Identity.
   verifierId     String           @db.VarChar(64)
   status         ReviewStatus     @default(PENDIENTE)
   comments       String?          @db.VarChar(2000)
@@ -165,16 +160,13 @@ model Review {
 model Auction {
   id               String         @id @default(uuid())
   articleId        String
-  /// Versión aprobada del expediente que se subasta.
   articleVersion   Int
   startingPrice    Decimal        @db.Decimal(12, 2)
   minIncrement     Decimal        @db.Decimal(12, 2)
   opensAt          DateTime       @db.Timestamptz(3)
   closesAt         DateTime       @db.Timestamptz(3)
   status           AuctionStatus  @default(BORRADOR)
-  /// Crece con cada cambio confirmado, incluidas las pujas.
   version          Int            @default(1)
-  /// Usuario de Identity.
   createdById      String         @db.VarChar(64)
   winnerBidId      String?
   suspensionReason String?        @db.VarChar(500)
@@ -186,7 +178,6 @@ model Auction {
   deliveryTerms    String         @db.VarChar(2000)
   createdAt        DateTime       @default(now()) @db.Timestamptz(3)
   article          Article        @relation(fields: [articleId], references: [id], onDelete: Restrict)
-  /// La clave compuesta obliga a que la puja ganadora sea de esta misma subasta.
   winnerBid        Bid?           @relation("AuctionWinner", fields: [winnerBidId, id], references: [id, auctionId], onDelete: Restrict)
   bids             Bid[]          @relation("AuctionBids")
   bidOperations    BidOperation[]
@@ -198,18 +189,15 @@ model Auction {
   @@index([articleId])
 }
 
-/// Puja aceptada. No se edita ni se elimina.
 model Bid {
   id         String   @id @default(uuid())
   auctionId  String
-  /// Usuario de Identity.
   buyerId    String   @db.VarChar(64)
   alias      String   @db.VarChar(60)
   amount     Decimal  @db.Decimal(12, 2)
   requestId  String   @db.VarChar(64)
   receivedAt DateTime @db.Timestamptz(3)
   acceptedAt DateTime @default(now()) @db.Timestamptz(3)
-  /// Orden de aceptación dentro de la subasta.
   sequence   Int
   auction    Auction  @relation("AuctionBids", fields: [auctionId], references: [id], onDelete: Restrict)
   wonAuction Auction? @relation("AuctionWinner")
@@ -221,11 +209,9 @@ model Bid {
   @@index([buyerId, acceptedAt])
 }
 
-/// Decisión y comprobante de cada solicitud de puja, aceptada o rechazada. No se edita.
 model BidOperation {
   id              String             @id @default(uuid())
   auctionId       String
-  /// Usuario de Identity.
   buyerId         String             @db.VarChar(64)
   requestId       String             @db.VarChar(64)
   amount          Decimal            @db.Decimal(12, 2)
@@ -244,7 +230,6 @@ model Award {
   id        String        @id @default(uuid())
   auctionId String        @unique
   bidId     String        @unique
-  /// Usuario de Identity.
   buyerId   String        @db.VarChar(64)
   status    AwardStatus   @default(ADJUDICADA)
   createdAt DateTime      @default(now()) @db.Timestamptz(3)
@@ -260,7 +245,6 @@ model Award {
 model PaymentOrder {
   id          String             @id @default(uuid())
   awardId     String             @unique
-  /// Usuario de Identity.
   buyerId     String             @db.VarChar(64)
   amount      Decimal            @db.Decimal(12, 2)
   currency    String             @default("USD") @db.Char(3)
@@ -275,7 +259,6 @@ model PaymentOrder {
   @@index([buyerId, createdAt])
 }
 
-/// Solo referencias de conciliación: nunca datos de tarjeta.
 model PaymentOperation {
   id                    String               @id @default(uuid())
   orderId               String

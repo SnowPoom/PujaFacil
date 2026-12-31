@@ -7,8 +7,8 @@ import { createDatabase, type Database } from '../src/infrastructure/prisma.js';
 
 /**
  * Datos ficticios de commercial. Propietario: Antony (A1).
- * Solo referencia los IDs de `@pf/contracts/demo-fixtures`; no consulta Identity.
- * Los expedientes no llevan fotos ni certificados hasta que C5 aporte el almacenamiento.
+ * Debe poder repetirse sin duplicar ni borrar, usar los IDs de `@pf/contracts/demo-fixtures`
+ * y no incluir contraseñas por defecto ni datos personales reales.
  */
 const HOUR = 60 * 60 * 1000;
 const MIN_INCREMENT = 10;
@@ -24,7 +24,6 @@ const catalogSchema = z.array(z.object({
 interface Lot {
   status: ArticleStatus;
   owner?: DemoUserKey;
-  /** Verificador asignado. Un lote pendiente sin verificador queda por asignar. */
   verifier?: DemoUserKey;
   auction?: Extract<AuctionStatus, 'ACTIVA' | 'PROGRAMADA'>;
   withBids?: boolean;
@@ -33,7 +32,6 @@ interface Lot {
 const approved: Lot = { status: 'APROBADO', verifier: 'verificador' };
 const auctioned: Lot = { status: 'ASOCIADO_SUBASTA', verifier: 'verificador', auction: 'ACTIVA' };
 
-/** Una entrada por artículo de assets/catalog.json, en el mismo orden. */
 const lots: Lot[] = [
   { ...auctioned, withBids: true },
   { ...auctioned, auction: 'PROGRAMADA' },
@@ -45,7 +43,6 @@ const lots: Lot[] = [
   { ...approved, owner: 'comerciante' },
   auctioned,
   auctioned,
-  // El comerciante también es comprador: sirve para probar que no puede pujar por su propio lote.
   { ...auctioned, owner: 'comerciante' },
   { ...auctioned, auction: 'PROGRAMADA' },
   { status: 'PENDIENTE_REVISION' },
@@ -80,7 +77,6 @@ async function createAuction(
 ): Promise<void> {
   if (!lot.auction) return;
   const active = lot.auction === 'ACTIVA';
-  // Puja de cada comprador, sin BidOperation: el comprobante exige firmas reales y no se simula.
   const buyers = lot.withBids ? (['comprador1', 'comprador2'] as const) : [];
   const auction = await tx.auction.create({
     data: {
@@ -117,7 +113,6 @@ async function createAuction(
   }
 }
 
-/** Devuelve cuántos artículos creó. Los que ya existen se conservan con sus decisiones, fechas y subastas. */
 export async function seed(database: Database): Promise<number> {
   const file = await readFile(new URL('./assets/catalog.json', import.meta.url), 'utf8');
   const catalog = catalogSchema.length(lots.length).parse(JSON.parse(file));
