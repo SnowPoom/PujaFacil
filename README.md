@@ -79,7 +79,9 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 
 - [Contratos base: arquitectura, tipos, rutas y eventos](docs/apps/contratos-base.md)
 - [Referencia histórica del monolito](docs/architecture/monolito-referencia.md)
-- [C4 de componentes](docs/architecture/arquitectura-microservicios-componentes.png)
+- [C4 de contexto](docs/architecture/c4-context.png) y [C4 de componentes](docs/architecture/c4-components.png)
+- [Comparativo entre el monolito y los microservicios](docs/apps/comparativo.png)
+- [Modelado de amenazas: DFD e inventario de flujos](docs/security/threat-model/README.md)
 - [Infraestructura local](infra/README.md)
 - [Uso de @pf/server: eventos, outbox y salud](packages/server/README.md)
 - [Recursos de despliegue](docs/architecture/recursos-despliegue.md)
@@ -99,6 +101,6 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 
 | Integrante | Herramienta | Propósito |
 |---|---|---|
-| Jonathan | Claude Code | Generación del esqueleto 2B, configuración y pruebas de J0 y J1 a partir de la guía del equipo; el resultado requiere revisión humana antes de publicarse |
+| Jonathan | Claude Code | Generación del esqueleto 2B, configuración y pruebas de J0 y J1, y diagramas e inventarios de J2, a partir de la guía del equipo; el resultado requiere revisión humana antes de publicarse |
 
 Cada integrante añade su línea con el uso real. El uso declarado en el 1B consta en el README histórico.
