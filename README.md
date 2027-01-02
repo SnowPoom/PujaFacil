@@ -8,7 +8,17 @@ En el segundo bimestre (2B) la aplicación pasa de un monolito a una **SPA Svelt
 
 ## Estado actual
 
-Base del proyecto (hitos J0 y J1, 29/12/2026): esqueleto, contratos, infraestructura local y ayudas comunes. Los contratos, servicios, rutas y pantallas existen como **stubs**: las APIs pendientes responden `501` y las pantallas indican responsable e hito. Aún no hay funcionalidad de negocio en el 2B. La lista exacta se obtiene con `npm run check:pending`.
+El 2B está en desarrollo.
+
+| Área | Disponible |
+|---|---|
+| Infraestructura local | Compose con gateway, TLS interno, una base por servicio, Keycloak y RabbitMQ |
+| Identity | API de registro con documento cifrado, y consulta y edición del perfil propio |
+| Commercial | Esquema, migración y datos ficticios; las rutas aún no están implementadas |
+| SPA | Componentes comunes, navegación, catálogo, panel y formulario de artículos; los datos dependen de APIs pendientes |
+| Diseño | C4, comparativo con el monolito y DFD L0, L1-A y L1-B |
+
+El resto son **stubs**: las APIs pendientes responden `501` y las pantallas indican responsable e hito. La lista exacta se obtiene con `npm run check:pending`.
 
 ## Arquitectura
 
@@ -79,11 +89,12 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 
 - [Contratos base: arquitectura, tipos, rutas y eventos](docs/apps/contratos-base.md)
 - [Referencia histórica del monolito](docs/architecture/monolito-referencia.md)
-- [C4 de componentes](docs/architecture/arquitectura-microservicios-componentes.png)
+- [C4 de contexto](docs/architecture/c4-context.png) y [C4 de componentes](docs/architecture/c4-components.png)
+- [Comparativo entre el monolito y los microservicios](docs/apps/comparativo.png)
+- [Modelado de amenazas: DFD e inventario de flujos](docs/security/threat-model/README.md)
 - [Infraestructura local](infra/README.md)
 - [Uso de @pf/server: eventos, outbox y salud](packages/server/README.md)
 - [Recursos de despliegue](docs/architecture/recursos-despliegue.md)
-- [Pendientes de administración](docs/apps/pendientes-administracion.md)
 
 ## Equipo
 
@@ -99,6 +110,6 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 
 | Integrante | Herramienta | Propósito |
 |---|---|---|
-| Jonathan | Claude Code | Generación del esqueleto 2B, configuración y pruebas de J0 y J1 a partir de la guía del equipo; el resultado requiere revisión humana antes de publicarse |
+| Jonathan | Claude Code | Generación del esqueleto 2B, configuración y pruebas de J0 y J1, y diagramas e inventarios de J2, a partir de la guía del equipo; el resultado requiere revisión humana antes de publicarse |
 
 Cada integrante añade su línea con el uso real. El uso declarado en el 1B consta en el README histórico.

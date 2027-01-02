@@ -43,6 +43,6 @@ Se portan reglas puras y escenarios de prueba. No se reutilizan sesiones, Socket
 |---|---|
 | Diagrama de arquitectura del monolito (editable, PNG, SVG) | `docs/architecture/monolito/arquitectura.drawio`, `arquitectura-monolito.*` |
 | Modelo de datos y ERD del monolito | `docs/architecture/monolito/modelo-datos.*`, `schema.prisma` |
-| C4 de componentes vigente | `docs/architecture/arquitectura-microservicios-componentes.*` |
+| C4 de componentes vigente | `docs/architecture/c4-components.*` |
 | Evidencias y rendimiento del 1B | `docs/evidence/monolito-1b/` (no mezclar con las del 2B) |
 | Fotografías del catálogo con autoría y licencia | `services/commercial/prisma/assets/` |

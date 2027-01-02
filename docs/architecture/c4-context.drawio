@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="c4-context" name="C4 Contexto">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="&lt;b&gt;Diagrama de contexto - PujaFácil&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="-40" width="900" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="visitante" value="&lt;b&gt;Visitante&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Persona]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Consulta el catálogo&lt;br&gt;y solicita una cuenta.&lt;/font&gt;" style="html=1;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;verticalAlign=middle;metaEdit=0;resizable=1;fontFamily=Arial;fontSize=17;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2;fillColor=#FFFFFF;spacingLeft=6;spacingRight=6;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="230" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="vendedor" value="&lt;b&gt;Vendedor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Persona]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Publica artículos con fotos&lt;br&gt;y certificados.&lt;/font&gt;" style="html=1;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;verticalAlign=middle;metaEdit=0;resizable=1;fontFamily=Arial;fontSize=17;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2;fillColor=#FFFFFF;spacingLeft=6;spacingRight=6;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="290" width="230" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="comprador" value="&lt;b&gt;Comprador&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Persona]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Puja, conversa, paga y&lt;br&gt;coordina la entrega.&lt;/font&gt;" style="html=1;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;verticalAlign=middle;metaEdit=0;resizable=1;fontFamily=Arial;fontSize=17;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2;fillColor=#FFFFFF;spacingLeft=6;spacingRight=6;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="550" width="230" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin" value="&lt;b&gt;Administrador de subastas&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Persona]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Revisa cuentas y gestiona&lt;br&gt;subastas, pagos y entregas.&lt;/font&gt;" style="html=1;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;verticalAlign=middle;metaEdit=0;resizable=1;fontFamily=Arial;fontSize=17;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2;fillColor=#FFFFFF;spacingLeft=6;spacingRight=6;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="30" width="230" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="verificador" value="&lt;b&gt;Verificador&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Persona]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Dictamina expedientes&lt;br&gt;asignados.&lt;/font&gt;" style="html=1;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;verticalAlign=middle;metaEdit=0;resizable=1;fontFamily=Arial;fontSize=17;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2;fillColor=#FFFFFF;spacingLeft=6;spacingRight=6;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="290" width="230" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="auditor" value="&lt;b&gt;Auditor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Persona]&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Supervisa registros y&lt;br&gt;evidencias firmadas.&lt;/font&gt;" style="html=1;whiteSpace=wrap;shape=mxgraph.c4.person2;align=center;verticalAlign=middle;metaEdit=0;resizable=1;fontFamily=Arial;fontSize=17;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2;fillColor=#FFFFFF;spacingLeft=6;spacingRight=6;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="550" width="230" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="pujafacil" value="&lt;b&gt;PujaFácil&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Sistema de software]&lt;/font&gt;&lt;div style=&quot;font-size:14px;line-height:1.35&quot;&gt;Plataforma de subastas privadas de la&lt;br&gt;Casa de Subastas Áurea.&lt;br&gt;&lt;br&gt;Registra y verifica cuentas y artículos,&lt;br&gt;recibe pujas firmadas en tiempo real,&lt;br&gt;adjudica, cobra y coordina la entrega.&lt;br&gt;&lt;br&gt;Protege la identidad de los participantes&lt;br&gt;con un seudónimo distinto por subasta.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=26;fontColor=#0966BD;strokeColor=#0966BD;strokeWidth=2.5;fillColor=#FFFFFF;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="60" width="430" height="666" as="geometry"/>
+        </mxCell>
+        <mxCell id="kushki" value="&lt;b&gt;Kushki Webcheckout&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Sistema externo]&lt;/font&gt;&lt;div style=&quot;font-size:14px;line-height:1.35&quot;&gt;Cobra con tarjeta en su página&lt;br&gt;alojada y notifica el resultado.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#D97B06;strokeColor=#D97B06;strokeWidth=2.5;fillColor=#FFFFFF;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="880" width="290" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="keycloak" value="&lt;b&gt;Keycloak&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Sistema externo]&lt;/font&gt;&lt;div style=&quot;font-size:14px;line-height:1.35&quot;&gt;Autentica identidades federadas.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#C4122F;strokeColor=#C4122F;strokeWidth=2.5;fillColor=#FFFFFF;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="880" width="270" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="brevo" value="&lt;b&gt;Brevo&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;[Sistema externo]&lt;/font&gt;&lt;div style=&quot;font-size:14px;line-height:1.35&quot;&gt;Entrega correo transaccional.&lt;/div&gt;" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#C4122F;strokeColor=#C4122F;strokeWidth=2.5;fillColor=#FFFFFF;align=center;verticalAlign=middle;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="880" width="270" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Consulta el catálogo y se registra&lt;br&gt;[HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=1;exitY=0.58252;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.13514;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="visitante" target="pujafacil">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2" value="Gestiona artículos y conversa&lt;br&gt;[HTTPS / WSS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=1;exitY=0.58252;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.52553;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="vendedor" target="pujafacil">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3" value="Puja, conversa y sigue su orden&lt;br&gt;[HTTPS / WSS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=1;exitY=0.48544;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.88589;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="comprador" target="pujafacil">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4" value="Administra cuentas, subastas y&lt;br&gt;pagos con doble factor&lt;br&gt;[HTTPS / WSS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0;exitY=0.58252;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.13514;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="admin" target="pujafacil">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" value="Revisa artículos asignados&lt;br&gt;[HTTPS / WSS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0;exitY=0.58252;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.52553;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="verificador" target="pujafacil">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6" value="Consulta auditoría y alertas&lt;br&gt;[HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0;exitY=0.48544;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.88589;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="auditor" target="pujafacil">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" value="Paga en la página alojada&lt;br&gt;[HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="comprador" target="kushki">
+          <mxGeometry x="0.39759" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="145" y="936"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" value="Solicita cobros&lt;br&gt;y reembolsos&lt;br&gt;[HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0.05814;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.94828;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="pujafacil" target="kushki">
+          <mxGeometry x="0.03896" relative="1" as="geometry">
+            <mxPoint x="55" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" value="Notifica el pago&lt;br&gt;[Webhook HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0.48276;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.96997;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="kushki" target="pujafacil">
+          <mxGeometry x="-0.47887" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="520" y="706"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="Autentica usuarios federados&lt;br&gt;[OIDC / HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=0.61628;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="pujafacil" target="keycloak">
+          <mxGeometry x="0.03896" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="Envía verificación, recuperación&lt;br&gt;y avisos por correo&lt;br&gt;[HTTPS]" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=14;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#4B5563;strokeWidth=1.6;endArrow=block;endFill=1;endSize=6;dashed=1;dashPattern=7 5;exitX=1;exitY=0.96997;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="pujafacil" target="brevo">
+          <mxGeometry x="0.59892" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1255" y="706"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda" value="&lt;b&gt;Leyenda.&lt;/b&gt; Azul: PujaFácil y sus usuarios · Rojo y naranja: sistemas externos · Flecha: uso o notificación, con su tecnología. Los contenedores y componentes internos están en el C4 de componentes." style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1030" width="1500" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

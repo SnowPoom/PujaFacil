@@ -1,0 +1,69 @@
+level,id,type,description
+L0,E-01,entidad externa,"Visitante sin sesión que consulta el catálogo, se registra o inicia sesión"
+L0,E-02,entidad externa,Comprador con cuenta activa; firma sus pujas con una clave no exportable del navegador
+L0,E-03,entidad externa,Vendedor que gestiona artículos propios y su expediente
+L0,E-04,entidad externa,"Administrador de subastas; decide sobre cuentas, subastas, pagos y entregas con MFA"
+L0,E-05,entidad externa,Verificador de artículos; solo recibe expedientes asignados
+L0,E-06,entidad externa,Auditor (administrador del sistema); consulta registros sin acceso a PII
+L0,E-07,entidad externa,"Keycloak, proveedor de identidad federada (OIDC). Se despliega con la solución, pero es otro dominio de confianza"
+L0,E-08,entidad externa,"Kushki Webcheckout, página de pago alojada y notificación de cobros"
+L0,E-09,entidad externa,"Brevo, envío de correo transaccional"
+L0,P-G,proceso,"API Gateway (Traefik): termina TLS, publica rutas exactas, limita solicitudes y tamaño, y entrega la SPA"
+L0,P-I,proceso,"Servicio de identidad: cuentas, MFA, JWT, alias, cifrado de PII y revocación"
+L0,P-C,proceso,"Servicio comercial: expedientes, subastas, pujas firmadas, órdenes, pagos y entregas"
+L0,P-M,proceso,"Servicio de mensajería: chat, presencia, avisos y correo"
+L0,P-A,proceso,"Servicio de auditoría: registro encadenado, verificación de firmas y alertas"
+L0,D-I,almacén,"PostgreSQL pf_identity: cuentas, sesiones, alias, claves públicas y outbox"
+L0,D-IF,almacén,Volumen privado de Identity con documentos de identidad cifrados
+L0,D-C,almacén,"PostgreSQL pf_commercial: artículos, subastas, pujas, recibos, órdenes, entregas y outbox"
+L0,D-CF,almacén,Volumen privado de Commercial con fotos y certificados
+L0,D-M,almacén,"PostgreSQL pf_messaging: conversaciones, mensajes, avisos, eventos procesados y outbox"
+L0,D-A,almacén,"PostgreSQL pf_audit: registros encadenados, evidencias, alertas y checkpoints"
+L0,D-Q,almacén,"RabbitMQ: colas durables por consumidor, reintento y DLQ; la cola de correo es privada"
+L0,B-0,frontera,"Navegadores e Internet no confiables frente al gateway. El servidor valida identidad, entradas y permisos"
+L0,B-1,frontera,Gateway frente a la red interna. Cada servicio exige certificado de cliente y no publica /internal ni /metrics
+L0,B-2,frontera,Servicios frente a persistencia y broker. Red y credenciales propias por base; canales con TLS verificado
+L0,B-3,frontera,PujaFácil frente a proveedores externos. Se valida toda respuesta y notificación recibida
+L0,B-4,frontera,"Entre servicios internos. TLS mutuo, lista de clientes permitidos por ruta y revalidación de la sesión"
+L1-A,EA1,entidad externa,Visitante que solicita una cuenta
+L1-A,EA2,entidad externa,"Administrador de subastas que revisa cuentas, cambia permisos y consulta identidades con MFA"
+L1-A,EA3,entidad externa,"Titular de una cuenta, comercial o del personal, que accede, recupera su clave y gestiona su perfil"
+L1-A,EA4,entidad externa,"Keycloak, proveedor de identidad federada (E-07 en L0)"
+L1-A,EA5,entidad externa,"Servicios Commercial, Messaging y Audit como consumidores internos (P-C, P-M y P-A en L0)"
+L1-A,EA6,entidad externa,"ClamAV, utilidad local de análisis; si no responde, el archivo queda en cuarentena"
+L1-A,PA1,proceso,"Recibir solicitud de registro y cambios de perfil: términos, tamaño y sesión del titular"
+L1-A,PA2,proceso,"Validar datos y archivos: lista de campos y perfiles permitidos, contenido real, metadatos y antimalware"
+L1-A,PA3,proceso,"Guardar cuenta pendiente: cifrado AES-256-GCM, hash scrypt, HMAC del correo y transacción única"
+L1-A,PA4,proceso,"Revisar expediente y decidir activación: rol, MFA, ticket de revisión y motivo"
+L1-A,PA5,proceso,"Registrar evento de auditoría en el servicio de auditoría: origen, esquema y deduplicación; detalle en L1-F"
+L1-A,PA6,proceso,"Autenticar sesión: contraseña, bloqueo por intentos, MFA, Keycloak, emisión de JWT, refresh y revalidación interna"
+L1-A,PA7,proceso,Recuperar contraseña y verificar correo: token aleatorio de un solo uso guardado como hash
+L1-A,PA8,proceso,"Cambiar roles y estado y revocar accesos: motivo, authVersion, refresh y aviso a sockets"
+L1-A,PA9,proceso,Gestionar alias y privacidad: alias aleatorio por subasta y consulta justificada de identidad
+L1-A,PA10,proceso,"Publicar outbox: lectura de pendientes, confirmación del broker y reintento con espera creciente"
+L1-A,DA1,almacén,"BD Cuentas (pf_identity): cuentas, roles, sesiones, tokens, MFA, alias, consultas de identidad y outbox"
+L1-A,DA2,almacén,"Documentos privados de identidad, cifrados en un volumen de Identity"
+L1-A,DA3,almacén,BD Auditoría (pf_audit): registro encadenado; solo la escribe el servicio de auditoría
+L1-A,DA4,almacén,RabbitMQ: cola general de eventos y cola privada de correo
+L1-A,BA1,frontera,"Internet frente al gateway e Identity. Se validan datos, credenciales, origen y destino de las respuestas"
+L1-A,BA2,frontera,Servicio frente a su persistencia y al broker. Red y credenciales propias; TLS verificado
+L1-A,BA3,frontera,"Identity y navegador frente a Keycloak. Se validan state, nonce, PKCE, firma, emisor y audiencia"
+L1-A,BA4,frontera,Identity frente a otros servicios. TLS mutuo y lista de clientes por ruta
+L1-B,EB1,entidad externa,Comprador; su navegador firma cada puja con una clave ECDSA P-256 no exportable
+L1-B,EB2,entidad externa,Otros participantes autorizados de la subasta que siguen el resultado en tiempo real
+L1-B,PB1,proceso,"Autenticar y autorizar comprador: JWT, sesión revalidada en Identity, cuenta activa, rol y límites"
+L1-B,PB2,proceso,"Validar firma y reglas de la puja: firma y titular de la clave, artículo ajeno, subasta activa, plazo e incremento"
+L1-B,PB3,proceso,"Registrar oferta: bloqueo de la subasta, revalidación, idempotencia, recibo Ed25519 y outbox en una transacción"
+L1-B,PB5,proceso,"Registrar evidencia y auditoría en el servicio de auditoría: verifica ambas firmas y su correspondencia, y encadena"
+L1-B,PB6,proceso,"Verificar sesión, clave y alias en Identity: enrolamiento, vigencia y revocación de claves, y alias por subasta"
+L1-B,PB7,proceso,"Cerrar subasta y adjudicar: hora del servidor, una sola adjudicación y una sola orden de pago"
+L1-B,PB8,proceso,"Publicar outbox: lectura de pendientes, confirmación del broker y reintento con espera creciente"
+L1-B,PB9,proceso,"Difundir resultado en Messaging: permiso por sala, deduplicación, versión creciente y datos públicos"
+L1-B,DB1,almacén,"BD Cuentas (pf_identity): sesiones, claves públicas de puja y alias"
+L1-B,DB2,almacén,"BD Subastas (pf_commercial): subastas, pujas, operaciones con evidencia, adjudicaciones, órdenes y outbox"
+L1-B,DB3,almacén,BD Auditoría (pf_audit): evidencias y registros encadenados; solo la escribe el servicio de auditoría
+L1-B,DB4,almacén,"RabbitMQ: colas de Messaging, auditoría y evidencia, con reintento y DLQ"
+L1-B,DB5,almacén,BD Mensajería (pf_messaging): avisos y eventos procesados
+L1-B,BB1,frontera,"Internet frente al gateway y los servicios. No se confía en importe, identidad ni reloj del cliente"
+L1-B,BB2,frontera,Servicios frente a su persistencia y al broker. Red y credenciales propias; TLS verificado
+L1-B,BB3,frontera,"Entre Commercial, Identity, Messaging y Audit. TLS mutuo, lista de clientes por ruta y emisor verificado"

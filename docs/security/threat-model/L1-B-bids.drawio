@@ -1,0 +1,295 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="dfd-l1-b" name="L1-B Pujas">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="&lt;b&gt;PujaFácil 2B · DFD L1-B · Puja firmada, difusión, cierre y adjudicación&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="-46" width="1100" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_nav" value="&lt;b&gt;Navegador (BB1)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=center;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="12" y="40" width="190" height="1056" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_id" value="&lt;b&gt;Servicio de identidad (BB3)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="1090" height="186" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_dbi" value="&lt;b&gt;Persistencia (BB2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="58" width="224" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_com" value="&lt;b&gt;Servicio comercial (BB3)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=right;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="276" width="1560" height="602" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_dbc" value="&lt;b&gt;Persistencia (BB2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1688" y="300" width="230" height="350" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_msg" value="&lt;b&gt;Servicio de mensajería (BB3)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=right;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="914" width="548" height="186" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_dbm" value="&lt;b&gt;Persistencia (BB2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="738" y="940" width="196" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_aud" value="&lt;b&gt;Servicio de auditoría (BB3)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="972" y="914" width="586" height="186" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_dba" value="&lt;b&gt;Persistencia (BB2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="988" y="940" width="196" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_q" value="&lt;b&gt;Broker (BB2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=bottom;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1688" y="930" width="230" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="EB1" value="&lt;b&gt;EB1&lt;/b&gt;&lt;br&gt;Comprador&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;&lt;br&gt;Clave ECDSA P-256&lt;br&gt;no exportable en&lt;br&gt;el navegador&lt;br&gt;&lt;br&gt;Confirma importe&lt;br&gt;y compromiso&lt;br&gt;antes de firmar&lt;/font&gt;" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="28" y="66" width="158" height="690" as="geometry"/>
+        </mxCell>
+        <mxCell id="EB2" value="&lt;b&gt;EB2&lt;/b&gt;&lt;br&gt;Otros participantes&lt;br&gt;autorizados" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="28" y="930" width="158" height="142" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB6" value="&lt;b&gt;PB6&lt;/b&gt;&lt;br&gt;Verificar sesión, clave y alias&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Titular y vigencia de la clave; alta con reautenticación&lt;br&gt;Alias aleatorio y distinto por subasta&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="430" y="72" width="610" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="DB1" value="&lt;b&gt;DB1&lt;/b&gt;&lt;br&gt;BD Cuentas&lt;br&gt;(pf_identity)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Claves, alias y sesiones&lt;/font&gt;" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1268" y="86" width="188" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB1" value="&lt;b&gt;PB1&lt;/b&gt;&lt;br&gt;Autenticar y&lt;br&gt;autorizar comprador&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;JWT, cuenta activa, rol&lt;br&gt;y límite de solicitudes&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="430" y="400" width="200" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB2" value="&lt;b&gt;PB2&lt;/b&gt;&lt;br&gt;Validar firma&lt;br&gt;y reglas de la puja&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Firma de origen, propietario,&lt;br&gt;plazo e incremento&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="850" y="400" width="200" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB3" value="&lt;b&gt;PB3&lt;/b&gt;&lt;br&gt;Registrar oferta&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Bloqueo de subasta,&lt;br&gt;idempotencia, recibo&lt;br&gt;Ed25519 y outbox&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="400" width="200" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="DB2" value="&lt;b&gt;DB2&lt;/b&gt;&lt;br&gt;BD Subastas&lt;br&gt;(pf_commercial)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;&lt;br&gt;Subasta y versión&lt;br&gt;Pujas y operaciones&lt;br&gt;Adjudicación y orden&lt;br&gt;Outbox&lt;/font&gt;" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1706" y="324" width="194" height="306" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB7" value="&lt;b&gt;PB7&lt;/b&gt;&lt;br&gt;Cerrar subasta&lt;br&gt;y adjudicar&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Hora del servidor&lt;br&gt;y una sola adjudicación&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="712" width="200" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB8" value="&lt;b&gt;PB8&lt;/b&gt;&lt;br&gt;Publicar outbox&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Confirmación del broker&lt;br&gt;y reintento&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1703" y="738" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="DB4" value="&lt;b&gt;DB4&lt;/b&gt;&lt;br&gt;RabbitMQ&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Colas por consumidor y DLQ&lt;/font&gt;" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1706" y="960" width="194" height="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB5" value="&lt;b&gt;PB5&lt;/b&gt;&lt;br&gt;Registrar evidencia&lt;br&gt;y auditoría&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Verifica ambas firmas&lt;br&gt;y encadena&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1336" y="944" width="204" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="DB3" value="&lt;b&gt;DB3&lt;/b&gt;&lt;br&gt;BD Auditoría&lt;br&gt;(pf_audit)" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="968" width="168" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="PB9" value="&lt;b&gt;PB9&lt;/b&gt;&lt;br&gt;Difundir resultado&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Permiso por sala,&lt;br&gt;deduplicación y versión&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="418" y="944" width="204" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="DB5" value="&lt;b&gt;DB5&lt;/b&gt;&lt;br&gt;BD Mensajería&lt;br&gt;(pf_messaging)" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="752" y="968" width="168" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="FB16" value="&lt;b&gt;FB16&lt;/b&gt; Clave pública JWK&lt;br&gt;y reautenticación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.06667;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03649;entryY=0.3125;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EB1" target="PB6">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB17" value="&lt;b&gt;FB17&lt;/b&gt; keyId o revocación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03649;exitY=0.6875;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.13623;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB6" target="EB1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB18" value="&lt;b&gt;FB18&lt;/b&gt; Clave, titular y alias" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96351;exitY=0.3125;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.26531;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB6" target="DB1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB19" value="&lt;b&gt;FB19&lt;/b&gt; Sesión, clave y alias" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.7551;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.96351;entryY=0.6875;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB1" target="PB6">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB20" value="&lt;b&gt;FB20&lt;/b&gt; Sesión y rol&lt;br&gt;por revalidar" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.3;exitY=0.04174;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.09836;entryY=0.7978;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB1" target="PB6">
+          <mxGeometry x="0.24096" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB21" value="&lt;b&gt;FB21&lt;/b&gt; Estado y roles&lt;br&gt;vigentes" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.2377;exitY=0.92568;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.725;entryY=0.05349;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB6" target="PB1">
+          <mxGeometry x="0.11181" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB22" value="&lt;b&gt;FB22&lt;/b&gt; keyId y par&lt;br&gt;subasta-usuario" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.2;exitY=0.1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7541;entryY=0.93062;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB2" target="PB6">
+          <mxGeometry x="0.36282" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB23" value="&lt;b&gt;FB23&lt;/b&gt; Clave pública,&lt;br&gt;titular y alias" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.87705;exitY=0.82838;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.575;entryY=0.00566;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB6" target="PB2">
+          <mxGeometry x="0.19394" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB01" value="&lt;b&gt;FB01&lt;/b&gt; Sesión, subasta, importe,&lt;br&gt;requestId y firma" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.54783;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03218;entryY=0.32353;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EB1" target="PB1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB26" value="&lt;b&gt;FB26&lt;/b&gt; Denegación sin detalle" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03799;exitY=0.69118;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.62029;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB1" target="EB1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB04" value="&lt;b&gt;FB04&lt;/b&gt; Solicitud con identidad&lt;br&gt;y permiso inicial" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB1" target="PB2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB07" value="&lt;b&gt;FB07&lt;/b&gt; Oferta candidata&lt;br&gt;o rechazo motivado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB2" target="PB3">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB05" value="&lt;b&gt;FB05&lt;/b&gt; Subasta y condiciones por comprobar" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.75;exitY=0.06699;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.05229;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB2" target="DB2">
+          <mxGeometry x="0.08142" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1000" y="340"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB06" value="&lt;b&gt;FB06&lt;/b&gt; Estado, oferta máxima y hora del servidor" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.15686;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.89;entryY=0.18711;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB2" target="PB2">
+          <mxGeometry x="-0.05393" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1028" y="372"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB08" value="&lt;b&gt;FB08&lt;/b&gt; Puja, operación, recibo&lt;br&gt;y outbox (una transacción)" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96782;exitY=0.32353;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.39216;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB3" target="DB2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB09" value="&lt;b&gt;FB09&lt;/b&gt; Resultado confirmado&lt;br&gt;u operación previa" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.56209;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.95565;entryY=0.70588;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB2" target="PB3">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB24" value="&lt;b&gt;FB24&lt;/b&gt; Evento de denegación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.35;exitY=0.97697;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.14948;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB1" target="DB2">
+          <mxGeometry x="-0.48129" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="500" y="596"/><mxPoint x="1640" y="596"/><mxPoint x="1640" y="664"/><mxPoint x="1735" y="664"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB25" value="&lt;b&gt;FB25&lt;/b&gt; Decisión y recibo firmado de la casa" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.83188;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB3" target="EB1">
+          <mxGeometry x="0.04658" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1370" y="640"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB28" value="&lt;b&gt;FB28&lt;/b&gt; Subastas vencidas&lt;br&gt;y oferta máxima" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.77124;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.97319;entryY=0.33846;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB2" target="PB7">
+          <mxGeometry x="0.26211" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1560" y="560"/><mxPoint x="1560" y="756"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB27" value="&lt;b&gt;FB27&lt;/b&gt; Cierre, orden&lt;br&gt;y outbox" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96154;exitY=0.69231;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.90196;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB7" target="DB2">
+          <mxGeometry x="-0.55264" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1668" y="802"/><mxPoint x="1668" y="600"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB29" value="&lt;b&gt;FB29&lt;/b&gt; Pendientes" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.38144;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.385;entryY=0.0134;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB2" target="PB8">
+          <mxGeometry x="0.09615" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB30" value="&lt;b&gt;FB30&lt;/b&gt; Publicado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.795;exitY=0.0963;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.80412;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB8" target="DB2">
+          <mxGeometry x="-0.38288" relative="1" as="geometry">
+            <mxPoint x="8" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB31" value="&lt;b&gt;FB31&lt;/b&gt; Puja, cierre y&lt;br&gt;adjudicación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.26;exitY=0.93863;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.25258;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB8" target="DB4">
+          <mxGeometry x="0.02316" relative="1" as="geometry">
+            <mxPoint x="-10" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB32" value="&lt;b&gt;FB32&lt;/b&gt; Evidencia&lt;br&gt;y auditoría" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.735;exitY=0.94133;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.74227;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB8" target="DB4">
+          <mxGeometry x="0.02071" relative="1" as="geometry">
+            <mxPoint x="8" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB34" value="&lt;b&gt;FB34&lt;/b&gt; Evidencia&lt;br&gt;y auditoría" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.60526;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB4" target="PB5">
+          <mxGeometry x="0.03614" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB14" value="&lt;b&gt;FB14&lt;/b&gt; Evidencia&lt;br&gt;encadenada" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.52778;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB5" target="DB3">
+          <mxGeometry x="-0.01205" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB33" value="&lt;b&gt;FB33&lt;/b&gt; Puja, cierre y adjudicación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB4" target="PB9">
+          <mxGeometry x="0.02432" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1803" y="1130"/><mxPoint x="520" y="1130"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB35" value="&lt;b&gt;FB35&lt;/b&gt; Avisos" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.97846;exitY=0.35484;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.27778;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB9" target="DB5">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB36" value="&lt;b&gt;FB36&lt;/b&gt; Pendientes" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.75;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.98306;entryY=0.62903;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DB5" target="PB9">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB37" value="&lt;b&gt;FB37&lt;/b&gt; Estado y avisos propios" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.2549;exitY=0.06419;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.93913;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB9" target="EB1">
+          <mxGeometry x="0.49421" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="470" y="714"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB40" value="&lt;b&gt;FB40&lt;/b&gt; Suscripción con JWT" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.88406;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.69608;entryY=0.04005;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EB1" target="PB9">
+          <mxGeometry x="-0.61667" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="560" y="676"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB39" value="&lt;b&gt;FB39&lt;/b&gt; Suscripción&lt;br&gt;con JWT" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.32394;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.06243;entryY=0.25806;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EB2" target="PB9">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FB38" value="&lt;b&gt;FB38&lt;/b&gt; Alias, importe&lt;br&gt;y estado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#237A57;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03898;exitY=0.69355;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.70423;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PB9" target="EB2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda" value="&lt;b&gt;Notación.&lt;/b&gt; EB entidad externa · PB proceso · DB almacén · FB flujo dirigido · BB frontera de confianza (línea roja discontinua). BB1 Internet · BB2 servicio y persistencia o broker · BB3 entre servicios, con TLS mutuo. El permiso de sala se detalla en L1-E; la cadena de auditoría, en L1-F. Datos completos en flows.csv." style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1164" width="1120" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_HTTPS" value="" style="line;strokeWidth=3;html=1;strokeColor=#1F3A5F;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="1172" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_HTTPS" value="HTTPS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="1166" width="90" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_WSS" value="" style="line;strokeWidth=3;html=1;strokeColor=#237A57;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1315" y="1172" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_WSS" value="WSS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1355" y="1166" width="90" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_AMQPS" value="" style="line;strokeWidth=3;html=1;strokeColor=#6B3FA0;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="1172" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_AMQPS" value="AMQPS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="1166" width="90" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_SQL/TLS" value="" style="line;strokeWidth=3;html=1;strokeColor=#8A6D1F;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1585" y="1172" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_SQL/TLS" value="SQL/TLS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1625" y="1166" width="90" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_Interno" value="" style="line;strokeWidth=3;html=1;strokeColor=#5B6570;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="1172" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_Interno" value="Interno" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1760" y="1166" width="90" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

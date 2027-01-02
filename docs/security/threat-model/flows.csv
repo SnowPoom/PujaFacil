@@ -1,0 +1,143 @@
+level,flowId,source,target,data,trustBoundary,protocol
+L0,F-001,E-01,P-G,"Registro, credenciales y consultas públicas",B-0,HTTPS (TLS 1.2 o superior)
+L0,F-002,P-G,E-01,"Información pública, SPA estática y resultados de acceso y registro",B-0,HTTPS (TLS 1.2 o superior)
+L0,F-003,E-02,P-G,"Pujas firmadas en origen, consultas y mensajes del comprador",B-0,HTTPS y WSS (pf.v1)
+L0,F-004,P-G,E-02,"Resultados de pujas con recibo, subastas, mensajes y avisos del comprador",B-0,HTTPS y WSS (pf.v1)
+L0,F-005,E-03,P-G,"Artículos, archivos y solicitudes del vendedor",B-0,HTTPS y WSS (pf.v1)
+L0,F-006,P-G,E-03,"Estado de artículos, subastas y comunicaciones del vendedor",B-0,HTTPS y WSS (pf.v1)
+L0,F-007,E-04,P-G,Solicitudes y decisiones administrativas con sesión reforzada y motivo,B-0,HTTPS y WSS (pf.v1)
+L0,F-008,P-G,E-04,"Expedientes, reportes y resultados autorizados; identidad real solo en consulta justificada",B-0,HTTPS y WSS (pf.v1)
+L0,F-009,E-05,P-G,Consultas y dictámenes de verificación,B-0,HTTPS y WSS (pf.v1)
+L0,F-010,P-G,E-05,"Expedientes asignados y resultados de revisión, sin identidad real del vendedor",B-0,HTTPS y WSS (pf.v1)
+L0,F-011,E-06,P-G,Consultas de auditoría y verificación de evidencias,B-0,HTTPS (TLS 1.2 o superior)
+L0,F-012,P-G,E-06,"Registros, alertas y evidencias protegidas, sin PII",B-0,HTTPS (TLS 1.2 o superior)
+L0,F-013,P-G,P-I,"Registro, credenciales, sesión, perfil y administración de cuentas",B-1,HTTPS con TLS mutuo
+L0,F-014,P-I,P-G,"Access token, cookie de refresh, datos propios y resultados",B-1,HTTPS con TLS mutuo
+L0,F-015,P-G,P-C,"Artículos, archivos, revisiones, subastas, pujas, órdenes, entregas y webhook de pago",B-1,HTTPS con TLS mutuo
+L0,F-016,P-C,P-G,"DTO filtrados por rol y recurso, bytes autorizados y recibos de puja",B-1,HTTPS con TLS mutuo
+L0,F-017,P-G,P-M,"Consulta de salas, historial y avisos; moderación",B-1,HTTPS con TLS mutuo
+L0,F-018,P-M,P-G,Historial autorizado y avisos propios,B-1,HTTPS con TLS mutuo
+L0,F-019,P-G,P-M,"Handshake con JWT en subprotocolo, suscripción a salas y mensajes (máx. 4 KiB)",B-1,WSS (pf.v1) con TLS mutuo
+L0,F-020,P-M,P-G,"Mensajes, presencia por alias, estado de subasta y avisos",B-1,WSS (pf.v1) con TLS mutuo
+L0,F-021,P-G,P-A,"Consultas filtradas del auditor sobre eventos, alertas y evidencias",B-1,HTTPS con TLS mutuo
+L0,F-022,P-A,P-G,"Eventos, alertas y resultado de verificación, sin PII",B-1,HTTPS con TLS mutuo
+L0,F-023,P-C,P-I,"userId, sid, authVersion, roles exigidos, pares subasta-usuario para alias y keyId de puja",B-4,HTTPS con TLS mutuo
+L0,F-024,P-I,P-C,"Estado y roles vigentes, alias por subasta, clave pública y su titular",B-4,HTTPS con TLS mutuo
+L0,F-025,P-M,P-I,"userId, sid, authVersion y pares subasta-usuario para alias",B-4,HTTPS con TLS mutuo
+L0,F-026,P-I,P-M,Estado y roles vigentes y alias por subasta,B-4,HTTPS con TLS mutuo
+L0,F-027,P-M,P-C,"userId, subasta, roles y operación solicitada en la sala",B-4,HTTPS con TLS mutuo
+L0,F-028,P-C,P-M,"canRead, canWrite y estado de la subasta",B-4,HTTPS con TLS mutuo
+L0,F-029,P-I,P-C,userId cuya cuenta se quiere cerrar,B-4,HTTPS con TLS mutuo
+L0,F-030,P-C,P-I,"Indicador de obligaciones pendientes, sin detalle comercial",B-4,HTTPS con TLS mutuo
+L0,F-031,P-A,P-I,"userId, sid, authVersion y rol AUDITOR por revalidar",B-4,HTTPS con TLS mutuo
+L0,F-032,P-I,P-A,Estado y roles vigentes y claves públicas JWKS,B-4,HTTPS con TLS mutuo
+L0,F-033,P-I,D-I,"Cuentas con PII cifrada, hash de contraseña, sesiones, alias, claves públicas y outbox",B-2,SQL/TLS
+L0,F-034,D-I,P-I,"Cuenta, roles, sesiones, alias y eventos pendientes",B-2,SQL/TLS
+L0,F-035,P-C,D-C,"Artículos, revisiones, subastas, pujas, recibos, órdenes, entregas y outbox en la misma transacción",B-2,SQL/TLS
+L0,F-036,D-C,P-C,"Estado vigente, historial, reportes y eventos pendientes",B-2,SQL/TLS
+L0,F-037,P-M,D-M,"Mensajes, avisos, eventos procesados y outbox",B-2,SQL/TLS
+L0,F-038,D-M,P-M,"Historial, avisos y eventos pendientes",B-2,SQL/TLS
+L0,F-039,P-A,D-A,"Evento, evidencia y alerta anexados con hash encadenado y checkpoint firmado",B-2,SQL/TLS con rol de solo INSERT
+L0,F-040,D-A,P-A,"Registros, evidencias y alertas para consulta y detección",B-2,SQL/TLS con rol de solo SELECT
+L0,F-041,P-I,D-IF,Documento de identidad cifrado con AES-256-GCM,B-2,Archivo cifrado en volumen privado
+L0,F-042,D-IF,P-I,Documento cifrado para revisión autorizada,B-2,Archivo cifrado en volumen privado
+L0,F-043,P-C,D-CF,Fotos recodificadas y certificados validados; los no analizados quedan en cuarentena,B-2,Archivo en volumen privado
+L0,F-044,D-CF,P-C,Bytes para entrega autorizada y verificación de firma Ed25519,B-2,Archivo en volumen privado
+L0,F-045,P-I,D-Q,"Cambios de cuenta, auditoría y solicitud de correo cifrada por exchange privado",B-2,AMQPS
+L0,F-046,P-C,D-Q,"Eventos comerciales, auditoría y evidencia firmada de puja",B-2,AMQPS
+L0,F-047,P-M,D-Q,Auditoría de mensajería: acceso a sala denegado y mensaje oculto,B-2,AMQPS
+L0,F-048,D-Q,P-M,"Eventos comerciales, cambios de cuenta y correo cifrado",B-2,AMQPS
+L0,F-049,D-Q,P-A,Registros de auditoría y evidencia de puja por colas dedicadas,B-2,AMQPS
+L0,F-050,P-I,E-07,"Código de autorización, verificador PKCE y credencial del cliente OIDC",B-3,OIDC sobre HTTPS
+L0,F-051,E-07,P-I,ID token firmado y claves públicas del realm,B-3,OIDC sobre HTTPS
+L0,F-052,P-G,E-07,Navegación del usuario al realm pujafacil; la consola de administración no se publica,B-3,HTTPS con certificado verificado
+L0,F-053,E-07,P-G,Formulario del realm y redirección con code y state,B-3,HTTPS con certificado verificado
+L0,F-054,P-C,E-08,"Referencia de orden, importe, moneda, conciliación y reembolso; sin datos de tarjeta",B-3,HTTPS (TLS 1.2 o superior)
+L0,F-055,E-08,P-C,"URL de pago alojado, referencia y estado de la transacción",B-3,HTTPS (TLS 1.2 o superior)
+L0,F-056,E-08,P-G,Notificación de pago autenticada; el gateway la entrega a P-C por F-015,B-3,HTTPS (webhook)
+L0,F-057,E-02,E-08,Datos de tarjeta ingresados en la página del proveedor; PujaFácil no los recibe,B-3,HTTPS (TLS 1.2 o superior)
+L0,F-058,E-08,E-02,Resultado mostrado al comprador y retorno a la SPA; no confirma el pago,B-3,HTTPS (TLS 1.2 o superior)
+L0,F-059,P-M,E-09,"Destinatario, plantilla y enlace vigente",B-3,HTTPS (TLS 1.2 o superior)
+L0,F-060,E-09,P-M,Identificador y resultado del envío,B-3,HTTPS (TLS 1.2 o superior)
+L1-A,FA01,EA1,PA1,"Datos, contraseña, perfiles comerciales solicitados y documento",BA1,HTTPS por el gateway
+L1-A,FA02,PA1,PA2,Solicitud recibida pendiente de validación,sin cruce,Llamada interna del servicio
+L1-A,FA03,PA2,PA3,"Campos y archivo validados; perfiles permitidos. Si se rechaza, solo el código de motivo",sin cruce,Llamada interna del servicio
+L1-A,FA04,PA3,DA1,"Cuenta pendiente, roles comerciales permitidos y contraseña protegida, con sus eventos de outbox en la misma transacción",BA2,SQL/TLS
+L1-A,FA05,PA3,DA2,Documento validado para almacenamiento privado,BA2,Archivo cifrado en volumen privado
+L1-A,FA07,DA1,PA4,Datos y estado de cuenta para revisión autorizada,BA2,SQL/TLS
+L1-A,FA08,DA2,PA4,Documento de identidad para revisión privada autorizada,BA2,Archivo cifrado en volumen privado
+L1-A,FA09,PA4,DA1,Decisión y estado actualizado con su evento de outbox; una revisión incompleta conserva la cuenta pendiente,BA2,SQL/TLS
+L1-A,FA11,PA5,DA3,Evento de auditoría protegido contra modificación o borrado,BA2,SQL/TLS con rol de solo INSERT
+L1-A,FA12,PA1,EA1,"Identificador y estado PENDIENTE, o error de validación",BA1,HTTPS por el gateway
+L1-A,FA13,EA3,PA1,"Cambio de contacto o sustitución del documento propio, con la sesión del titular",BA1,HTTPS por el gateway
+L1-A,FA14,PA1,EA3,Datos propios del titular y resultado del cambio,BA1,HTTPS por el gateway
+L1-A,FA15,DA1,PA1,Datos propios cifrados y vigencia de la sesión,BA2,SQL/TLS
+L1-A,FA16,PA2,EA6,Contenido del archivo por analizar,sin cruce,Socket local (INSTREAM)
+L1-A,FA17,EA6,PA2,"Limpio, rechazado o no disponible; sin veredicto queda en cuarentena",sin cruce,Socket local (INSTREAM)
+L1-A,FA18,EA2,PA4,"Consulta del expediente; decisión, motivo y ticket de revisión, con JWT y MFA",BA1,HTTPS por el gateway
+L1-A,FA19,PA4,EA2,"Documento y datos autorizados sin caché, ticket de revisión y resultado",BA1,HTTPS por el gateway
+L1-A,FA20,DA1,PA10,Eventos pendientes de publicar,BA2,SQL/TLS
+L1-A,FA21,PA10,DA1,"Marca de publicación, intentos y próximo reintento",BA2,SQL/TLS
+L1-A,FA22,PA10,DA4,Registro de auditoría sin PII y cambio de cuenta para revocar sockets,BA2,AMQPS
+L1-A,FA23,PA10,DA4,"Solicitud de correo cifrada para el receptor, por exchange privado",BA2,AMQPS
+L1-A,FA24,DA4,EA5,"Cambio de cuenta y correo cifrado para Messaging, con ACK tras persistir",BA2,AMQPS
+L1-A,FA25,EA3,PA6,"Correo y contraseña, código MFA, alta de MFA tras reautenticación, retorno OIDC con code y state, o cookie de refresh con origen exacto",BA1,HTTPS por el gateway
+L1-A,FA26,PA6,EA3,"Access token RS256 de 5 minutos, cookie de refresh rotatoria HttpOnly y redirección OIDC",BA1,HTTPS por el gateway
+L1-A,FA27,PA6,EA4,"Código de autorización, verificador PKCE y credencial del cliente OIDC",BA3,OIDC sobre HTTPS
+L1-A,FA28,EA4,PA6,"ID token firmado y claves públicas del realm; se validan emisor, audiencia, nonce y expiración",BA3,OIDC sobre HTTPS
+L1-A,FA29,DA1,PA6,"Hash de contraseña, secreto MFA cifrado, intentos fallidos, sesión, estado y roles",BA2,SQL/TLS
+L1-A,FA30,PA6,DA1,"Hash del refresh, intentos y bloqueo, secreto MFA cifrado e identidad federada, con sus eventos de outbox",BA2,SQL/TLS
+L1-A,FA31,EA5,PA6,"userId, sid, authVersion y roles exigidos",BA4,HTTPS con TLS mutuo
+L1-A,FA32,PA6,EA5,"Estado y roles vigentes; claves públicas JWKS. Si falla, el consumidor deniega",BA4,HTTPS con TLS mutuo
+L1-A,FA33,EA3,PA7,Correo para recuperar; token y contraseña nueva; token de verificación de correo,BA1,HTTPS por el gateway
+L1-A,FA34,PA7,EA3,Confirmación genérica que no revela si la cuenta existe,BA1,HTTPS por el gateway
+L1-A,FA35,DA1,PA7,"Hash, vigencia y uso del token; estado de la cuenta",BA2,SQL/TLS
+L1-A,FA36,PA7,DA1,"Hash de la contraseña nueva, token usado, sesiones revocadas y correo cifrado en outbox",BA2,SQL/TLS
+L1-A,FA37,EA2,PA8,"Roles o estado nuevos y motivo, con JWT y MFA",BA1,HTTPS por el gateway
+L1-A,FA38,PA8,EA2,"Identificador, estado y roles resultantes",BA1,HTTPS por el gateway
+L1-A,FA39,DA1,PA8,"Roles, estado y versión de autorización vigentes",BA2,SQL/TLS
+L1-A,FA40,PA8,DA1,"Cambio, incremento de authVersion, refresh revocados y eventos de outbox",BA2,SQL/TLS
+L1-A,FA41,PA8,EA5,userId cuya cuenta se quiere cerrar,BA4,HTTPS con TLS mutuo
+L1-A,FA42,EA5,PA8,"Indicador de obligaciones pendientes, sin detalle comercial",BA4,HTTPS con TLS mutuo
+L1-A,FA43,EA2,PA9,"Subasta, alias, motivo y código MFA; cierre de la consulta",BA1,HTTPS por el gateway
+L1-A,FA44,PA9,EA2,"Identidad visible durante 3 segundos como máximo, o denegación",BA1,HTTPS por el gateway
+L1-A,FA45,DA1,PA9,Correspondencia de alias e identidad cifrada,BA2,SQL/TLS
+L1-A,FA46,PA9,DA1,"Alias nuevos, apertura y cierre de la consulta y eventos de outbox",BA2,SQL/TLS
+L1-A,FA47,EA5,PA9,Subasta y usuarios que necesitan alias,BA4,HTTPS con TLS mutuo
+L1-A,FA48,PA9,EA5,Alias por subasta; nunca datos personales,BA4,HTTPS con TLS mutuo
+L1-A,FA49,EA3,EA4,Credenciales federadas ingresadas en el realm,BA3,HTTPS por el gateway
+L1-A,FA50,EA4,EA3,Redirección con code y state de un solo uso,BA3,HTTPS por el gateway
+L1-A,FA51,DA4,PA5,Registro de auditoría con emisor autenticado por el broker,BA2,AMQPS
+L1-B,FB01,EB1,PB1,"Token de sesión, subasta, importe e identificador único de operación, con keyId, issuedAt y firma de origen",BB1,HTTPS por el gateway
+L1-B,FB04,PB1,PB2,Solicitud con identidad autenticada y permiso inicial comprobado,sin cruce,Llamada interna del servicio
+L1-B,FB05,PB2,DB2,"Consulta de estado, propietario, cierre e incremento mínimo",BB2,SQL/TLS
+L1-B,FB06,DB2,PB2,"Estado vigente de subasta, oferta máxima y hora del servidor",BB2,SQL/TLS
+L1-B,FB07,PB2,PB3,Oferta candidata o rechazo motivado; las reglas se revalidan al confirmar la transacción,sin cruce,Llamada interna del servicio
+L1-B,FB08,PB3,DB2,"Transacción con ID único, validación final y actualización atómica: puja, operación, recibo firmado y outbox",BB2,SQL/TLS
+L1-B,FB09,DB2,PB3,Resultado confirmado o rechazo y nuevo estado; una repetición devuelve la decisión original,BB2,SQL/TLS
+L1-B,FB14,PB5,DB3,Auditoría protegida y evidencias verificables de origen y recepción,BB2,SQL/TLS con rol de solo INSERT
+L1-B,FB16,EB1,PB6,"Clave pública JWK que se enrola o keyId que se revoca, con sesión y reautenticación",BB1,HTTPS por el gateway
+L1-B,FB17,PB6,EB1,keyId asignado o confirmación de la revocación,BB1,HTTPS por el gateway
+L1-B,FB18,PB6,DB1,"Clave pública con titular y vigencia, y alias nuevo por subasta",BB2,SQL/TLS
+L1-B,FB19,DB1,PB6,"Sesión y roles vigentes, claves públicas y alias existentes",BB2,SQL/TLS
+L1-B,FB20,PB1,PB6,"userId, sid, authVersion y rol COMPRADOR",BB3,HTTPS con TLS mutuo
+L1-B,FB21,PB6,PB1,Estado y roles vigentes; si Identity no responde se deniega con 503,BB3,HTTPS con TLS mutuo
+L1-B,FB22,PB2,PB6,keyId de la firma y par subasta-usuario para obtener el alias,BB3,HTTPS con TLS mutuo
+L1-B,FB23,PB6,PB2,"Clave pública, titular y estado de la clave, y alias de la subasta",BB3,HTTPS con TLS mutuo
+L1-B,FB24,PB1,DB2,"Fallo de autenticación o permiso como evento mínimo en outbox, sin atribuir un comprador no verificado",BB2,SQL/TLS
+L1-B,FB25,PB3,EB1,"Decisión, motivo y recibo Ed25519 del servidor; también en la consulta del comprobante propio",BB1,HTTPS por el gateway
+L1-B,FB26,PB1,EB1,"Denegación 401, 403, 429 o 503 con código y mensaje, sin detalle interno",BB1,HTTPS por el gateway
+L1-B,FB27,PB7,DB2,"Cierre, adjudicación única, orden de pago y eventos de outbox en la misma transacción",BB2,SQL/TLS
+L1-B,FB28,DB2,PB7,Subastas vencidas según la hora del servidor y oferta válida más alta,BB2,SQL/TLS
+L1-B,FB29,DB2,PB8,Eventos pendientes de publicar,BB2,SQL/TLS
+L1-B,FB30,PB8,DB2,"Marca de publicación, intentos y próximo reintento",BB2,SQL/TLS
+L1-B,FB31,PB8,DB4,"Puja aceptada, cambio de subasta y adjudicación, con alias e importe",BB2,AMQPS
+L1-B,FB32,PB8,DB4,"Evidencia con firma de origen y recibo, y registros de auditoría",BB2,AMQPS
+L1-B,FB33,DB4,PB9,"Puja aceptada, cambio de subasta y adjudicación para difundir",BB2,AMQPS
+L1-B,FB34,DB4,PB5,Evidencia y auditoría con emisor autenticado por el broker,BB2,AMQPS
+L1-B,FB35,PB9,DB5,"Avisos por destinatario y evento procesado, en la misma transacción",BB2,SQL/TLS
+L1-B,FB36,DB5,PB9,Avisos guardados y eventos ya procesados,BB2,SQL/TLS
+L1-B,FB37,PB9,EB1,"Estado de la subasta con alias e importe, y avisos propios",BB1,WSS (pf.v1) por el gateway
+L1-B,FB38,PB9,EB2,"Alias, importe, número de ofertas y estado; sin identificadores ni datos personales",BB1,WSS (pf.v1) por el gateway
+L1-B,FB39,EB2,PB9,Handshake con JWT en subprotocolo y suscripción a la sala de la subasta,BB1,WSS (pf.v1) por el gateway
+L1-B,FB40,EB1,PB9,Handshake con JWT en subprotocolo y suscripción a la sala de la subasta,BB1,WSS (pf.v1) por el gateway

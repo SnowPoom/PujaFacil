@@ -1,0 +1,391 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="dfd-l1-a" name="L1-A Identidad">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="1200" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="&lt;b&gt;PujaFácil 2B · DFD L1-A · Identidad, acceso y privacidad&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="-46" width="1000" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_nav1" value="&lt;b&gt;Navegador (BA1)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=center;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="12" y="174" width="190" height="844" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_nav2" value="&lt;b&gt;Navegador (BA1)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=center;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="2050" y="174" width="190" height="844" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_id" value="&lt;b&gt;Servicio de identidad&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="1500" height="1196" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_db" value="&lt;b&gt;Persistencia de identidad (BA2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="184" width="228" height="862" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_kc" value="&lt;b&gt;Proveedor de identidad (BA3)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=center;verticalAlign=bottom;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="372" y="1244" width="216" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_q" value="&lt;b&gt;Broker (BA2)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=bottom;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="1268" width="228" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_aud" value="&lt;b&gt;Servicio de auditoría (BA4)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="1228" width="586" height="168" as="geometry"/>
+        </mxCell>
+        <mxCell id="z_srv" value="&lt;b&gt;Otros servicios (BA4)&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B42318;strokeColor=#B42318;strokeWidth=1.5;dashed=1;dashPattern=8 5;fillColor=none;align=center;verticalAlign=bottom;spacingLeft=6;spacingRight=6;spacingTop=2;spacingBottom=2;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="1420" width="228" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="EA1" value="&lt;b&gt;EA1&lt;/b&gt;&lt;br&gt;Visitante" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="28" y="206" width="158" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="EA3" value="&lt;b&gt;EA3&lt;/b&gt;&lt;br&gt;Titular de la cuenta&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;&lt;br&gt;Cuenta pendiente,&lt;br&gt;activa o del personal&lt;/font&gt;" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="28" y="430" width="158" height="570" as="geometry"/>
+        </mxCell>
+        <mxCell id="EA2" value="&lt;b&gt;EA2&lt;/b&gt;&lt;br&gt;Administrador&lt;br&gt;de subastas&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;&lt;br&gt;Sesión con MFA&lt;/font&gt;" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="2066" y="206" width="158" height="794" as="geometry"/>
+        </mxCell>
+        <mxCell id="EA4" value="&lt;b&gt;EA4&lt;/b&gt;&lt;br&gt;Keycloak" style="rounded=0;fillColor=#FDF1E7;strokeColor=#B4540A;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="390" y="1262" width="180" height="66" as="geometry"/>
+        </mxCell>
+        <mxCell id="EA5" value="&lt;b&gt;EA5&lt;/b&gt;&lt;br&gt;Commercial,&lt;br&gt;Messaging y Audit&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Identidad por mTLS&lt;/font&gt;" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1214" y="1436" width="192" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="EA6" value="&lt;b&gt;EA6&lt;/b&gt;&lt;br&gt;Antimalware ClamAV" style="rounded=0;fillColor=#F7F5F1;strokeColor=#1F2933;strokeWidth=1.6;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="800" y="46" width="170" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA1" value="&lt;b&gt;PA1&lt;/b&gt;&lt;br&gt;Recibir registro&lt;br&gt;y perfil&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Términos y origen;&lt;br&gt;sesión para el perfil&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="380" y="206" width="200" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA2" value="&lt;b&gt;PA2&lt;/b&gt;&lt;br&gt;Validar datos&lt;br&gt;y archivos&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Lista permitida, contenido&lt;br&gt;real y sin metadatos&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="785" y="206" width="200" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA3" value="&lt;b&gt;PA3&lt;/b&gt;&lt;br&gt;Guardar cuenta&lt;br&gt;pendiente&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;AES-256-GCM, scrypt&lt;br&gt;y transacción única&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="785" y="430" width="200" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA7" value="&lt;b&gt;PA7&lt;/b&gt;&lt;br&gt;Recuperar clave y&lt;br&gt;verificar correo&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Token de un uso;&lt;br&gt;clave: 10 min&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="785" y="660" width="200" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA6" value="&lt;b&gt;PA6&lt;/b&gt;&lt;br&gt;Autenticar sesión&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Bloqueo a 5 fallos, MFA,&lt;br&gt;PKCE y state; JWT RS256&lt;br&gt;de 5 min&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="785" y="880" width="200" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA4" value="&lt;b&gt;PA4&lt;/b&gt;&lt;br&gt;Revisar expediente&lt;br&gt;y decidir activación&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Rol, MFA y ticket&lt;br&gt;de revisión&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="206" width="200" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA8" value="&lt;b&gt;PA8&lt;/b&gt;&lt;br&gt;Cambiar roles y estado&lt;br&gt;y revocar accesos&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Motivo y nueva versión&lt;br&gt;de autorización&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="545" width="200" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA9" value="&lt;b&gt;PA9&lt;/b&gt;&lt;br&gt;Gestionar alias&lt;br&gt;y privacidad&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Consulta con MFA y motivo,&lt;br&gt;visible 3 s como máximo&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1630" y="870" width="200" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA10" value="&lt;b&gt;PA10&lt;/b&gt;&lt;br&gt;Publicar outbox&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Confirmación del broker&lt;br&gt;y reintento&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1092" width="200" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="PA5" value="&lt;b&gt;PA5&lt;/b&gt;&lt;br&gt;Registrar evento&lt;br&gt;de auditoría&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Origen, esquema&lt;br&gt;y deduplicación&lt;/font&gt;" style="ellipse;fillColor=#E9EFF7;strokeColor=#1F3A5F;strokeWidth=1.8;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="1262" width="200" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="DA2" value="&lt;b&gt;DA2&lt;/b&gt;&lt;br&gt;Documentos privados&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Volumen cifrado&lt;/font&gt;" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1214" y="222" width="192" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="DA1" value="&lt;b&gt;DA1&lt;/b&gt;&lt;br&gt;BD Cuentas&lt;br&gt;(pf_identity)&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;&lt;br&gt;Cuentas y roles&lt;br&gt;Sesiones y MFA&lt;br&gt;Tokens (hash)&lt;br&gt;Alias y consultas&lt;br&gt;Outbox&lt;/font&gt;" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1214" y="390" width="192" height="630" as="geometry"/>
+        </mxCell>
+        <mxCell id="DA4" value="&lt;b&gt;DA4&lt;/b&gt;&lt;br&gt;RabbitMQ&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#475467&quot;&gt;Correo por cola privada&lt;/font&gt;" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="1214" y="1284" width="192" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="DA3" value="&lt;b&gt;DA3&lt;/b&gt;&lt;br&gt;BD Auditoría&lt;br&gt;(pf_audit)" style="shape=partialRectangle;left=0;right=0;top=1;bottom=1;fillColor=#FBF6EA;strokeColor=#8A6D1F;strokeWidth=2.2;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#1F2933;align=center;verticalAlign=middle;spacing=3;" vertex="1" parent="1">
+          <mxGeometry x="2020" y="1276" width="188" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="FA01" value="&lt;b&gt;FA01&lt;/b&gt; Datos, contraseña,&lt;br&gt;perfiles y documento" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.30645;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03898;entryY=0.30645;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA1" target="PA1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA12" value="&lt;b&gt;FA12&lt;/b&gt; Cuenta PENDIENTE&lt;br&gt;o error de validación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03898;exitY=0.69355;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.69355;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA1" target="EA1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA02" value="&lt;b&gt;FA02&lt;/b&gt; Solicitud sin validar" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA1" target="PA2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA16" value="&lt;b&gt;FA16&lt;/b&gt; Bytes" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.325;exitY=0.03163;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.29412;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA2" target="EA6">
+          <mxGeometry x="0.45416" relative="1" as="geometry">
+            <mxPoint x="-4" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA17" value="&lt;b&gt;FA17&lt;/b&gt; Veredicto" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.70588;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.675;entryY=0.03163;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA6" target="PA2">
+          <mxGeometry x="0.31003" relative="1" as="geometry">
+            <mxPoint x="6" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA03" value="&lt;b&gt;FA03&lt;/b&gt; Campos y archivo validados&lt;br&gt;o código de rechazo" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA2" target="PA3">
+          <mxGeometry x="-0.32" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA04" value="&lt;b&gt;FA04&lt;/b&gt; Cuenta, roles, hash&lt;br&gt;y eventos (una transacción)" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.9899;exitY=0.6;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.1873;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA3" target="DA1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA05" value="&lt;b&gt;FA05&lt;/b&gt; Documento cifrado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96154;exitY=0.30769;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.54054;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA3" target="DA2">
+          <mxGeometry x="0.04653" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1090" y="470"/><mxPoint x="1090" y="262"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA13" value="&lt;b&gt;FA13&lt;/b&gt; Contacto o documento nuevo" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.17544;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.375;entryY=0.98412;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA3" target="PA1">
+          <mxGeometry x="-0.43945" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="455" y="530"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA14" value="&lt;b&gt;FA14&lt;/b&gt; Datos propios o resultado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.625;exitY=0.98412;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.2386;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA1" target="EA3">
+          <mxGeometry x="0.48292" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="505" y="566"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA15" value="&lt;b&gt;FA15&lt;/b&gt; Datos propios cifrados y sesión vigente" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.03175;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.85;entryY=0.85707;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA1">
+          <mxGeometry x="0.32332" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="550" y="410"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA33" value="&lt;b&gt;FA33&lt;/b&gt; Correo, o token y contraseña nueva" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.47368;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03846;entryY=0.30769;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA3" target="PA7">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA34" value="&lt;b&gt;FA34&lt;/b&gt; Confirmación genérica, exista o no la cuenta" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03846;exitY=0.69231;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5614;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA7" target="EA3">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA35" value="&lt;b&gt;FA35&lt;/b&gt; Hash del token&lt;br&gt;y vigencia" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.49206;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.96154;entryY=0.30769;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA7">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA36" value="&lt;b&gt;FA36&lt;/b&gt; Hash nuevo, revocación&lt;br&gt;y correo cifrado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96154;exitY=0.69231;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.57143;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA7" target="DA1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA25" value="&lt;b&gt;FA25&lt;/b&gt; Credenciales, código MFA o cookie de refresh" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.86316;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03611;entryY=0.31343;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA3" target="PA6">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA26" value="&lt;b&gt;FA26&lt;/b&gt; JWT en memoria y refresh en cookie HttpOnly" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03611;exitY=0.68657;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.95088;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA6" target="EA3">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA29" value="&lt;b&gt;FA29&lt;/b&gt; Hash, MFA, intentos&lt;br&gt;y estado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.84444;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.96389;entryY=0.31343;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA6">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA30" value="&lt;b&gt;FA30&lt;/b&gt; Sesión, intentos&lt;br&gt;y eventos" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96389;exitY=0.68657;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.92381;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA6" target="DA1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA27" value="&lt;b&gt;FA27&lt;/b&gt; Código, PKCE y cliente" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#B4540A;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.15;exitY=0.85707;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.27273;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA6" target="EA4">
+          <mxGeometry x="0.50958" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="815" y="1280"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA28" value="&lt;b&gt;FA28&lt;/b&gt; ID token y JWKS" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#B4540A;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.75758;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.325;entryY=0.96837;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA4" target="PA6">
+          <mxGeometry x="-0.55345" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="850" y="1312"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA49" value="&lt;b&gt;FA49&lt;/b&gt; Credenciales federadas" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#B4540A;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.29747;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.75758;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA3" target="EA4">
+          <mxGeometry x="0.50558" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="75" y="1312"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA50" value="&lt;b&gt;FA50&lt;/b&gt; code y state" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#B4540A;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.27273;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.64557;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA4" target="EA3">
+          <mxGeometry x="-0.48148" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="130" y="1280"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA31" value="&lt;b&gt;FA31&lt;/b&gt; Sesión por revalidar" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.31818;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8;entryY=0.9;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA5" target="PA6">
+          <mxGeometry x="-0.64094" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="945" y="1478"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA32" value="&lt;b&gt;FA32&lt;/b&gt; Vigencia, roles y JWKS" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.6;exitY=0.9899;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.66667;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA6" target="EA5">
+          <mxGeometry x="0.62455" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="905" y="1524"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA18" value="&lt;b&gt;FA18&lt;/b&gt; Decisión, motivo&lt;br&gt;y ticket de revisión" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.04786;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.95482;entryY=0.29231;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA2" target="PA4">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA19" value="&lt;b&gt;FA19&lt;/b&gt; Expediente autorizado&lt;br&gt;y resultado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.97319;exitY=0.66154;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.10831;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA4" target="EA2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA08" value="&lt;b&gt;FA08&lt;/b&gt; Documento cifrado&lt;br&gt;para revisión" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#5B6570;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.54054;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.00482;entryY=0.43077;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA2" target="PA4">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA07" value="&lt;b&gt;FA07&lt;/b&gt; Datos y estado&lt;br&gt;de la cuenta" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.0381;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3;entryY=0.95826;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA4">
+          <mxGeometry x="-0.29782" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1690" y="414"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA09" value="&lt;b&gt;FA09&lt;/b&gt; Decisión, estado&lt;br&gt;y evento" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.525;exitY=0.99937;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.11746;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA4" target="DA1">
+          <mxGeometry x="0.43555" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1735" y="464"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA37" value="&lt;b&gt;FA37&lt;/b&gt; Roles o estado&lt;br&gt;y motivo" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.47859;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.96467;entryY=0.31538;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA2" target="PA8">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA38" value="&lt;b&gt;FA38&lt;/b&gt; Cuenta actualizada" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96467;exitY=0.68462;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.53904;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA8" target="EA2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA39" value="&lt;b&gt;FA39&lt;/b&gt; Roles, estado&lt;br&gt;y versión" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.31111;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03533;entryY=0.31538;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA8">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA40" value="&lt;b&gt;FA40&lt;/b&gt; Cambio, revocación&lt;br&gt;y eventos" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03533;exitY=0.68462;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.3873;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA8" target="DA1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA41" value="&lt;b&gt;FA41&lt;/b&gt; Cierre por consultar" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.25;exitY=0.93301;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.12121;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA8" target="EA5">
+          <mxGeometry x="-0.6665" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1680" y="735"/><mxPoint x="1442" y="735"/><mxPoint x="1442" y="1452"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA42" value="&lt;b&gt;FA42&lt;/b&gt; Obligaciones" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.36364;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.45;entryY=0.99749;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA5" target="PA8">
+          <mxGeometry x="0.62019" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1462" y="1484"/><mxPoint x="1462" y="768"/><mxPoint x="1720" y="768"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA43" value="&lt;b&gt;FA43&lt;/b&gt; Alias, motivo&lt;br&gt;y código MFA" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0;exitY=0.88917;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.96389;entryY=0.31343;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA2" target="PA9">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA44" value="&lt;b&gt;FA44&lt;/b&gt; Identidad por 3 s&lt;br&gt;o denegación" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.96962;exitY=0.67164;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.94962;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA9" target="EA2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA45" value="&lt;b&gt;FA45&lt;/b&gt; Alias e identidad&lt;br&gt;cifrada" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.82857;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.03611;entryY=0.31343;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA9">
+          <mxGeometry x="0.24555" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA46" value="&lt;b&gt;FA46&lt;/b&gt; Alias, apertura,&lt;br&gt;cierre y evento" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.03038;exitY=0.67164;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.90476;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA9" target="DA1">
+          <mxGeometry x="-0.25176" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA47" value="&lt;b&gt;FA47&lt;/b&gt; Usuarios" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.60606;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3;entryY=0.95826;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="EA5" target="PA9">
+          <mxGeometry x="0.74403" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1580" y="1516"/><mxPoint x="1580" y="1044"/><mxPoint x="1690" y="1044"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA48" value="&lt;b&gt;FA48&lt;/b&gt; Alias" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#1F3A5F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.525;exitY=0.99937;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.84848;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA9" target="EA5">
+          <mxGeometry x="-0.68598" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1735" y="1078"/><mxPoint x="1606" y="1078"/><mxPoint x="1606" y="1548"/></Array>
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA20" value="&lt;b&gt;FA20&lt;/b&gt; Pendientes" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.26563;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.275;entryY=0.05349;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA1" target="PA10">
+          <mxGeometry x="0.083" relative="1" as="geometry">
+            <mxPoint x="-9" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA21" value="&lt;b&gt;FA21&lt;/b&gt; Publicado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.725;exitY=0.05349;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.73438;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA10" target="DA1">
+          <mxGeometry x="-0.083" relative="1" as="geometry">
+            <mxPoint x="11" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA22" value="&lt;b&gt;FA22&lt;/b&gt; Auditoría&lt;br&gt;y cuenta" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.275;exitY=0.94651;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.26563;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA10" target="DA4">
+          <mxGeometry x="-0.11156" relative="1" as="geometry">
+            <mxPoint x="-10" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA23" value="&lt;b&gt;FA23&lt;/b&gt; Correo&lt;br&gt;cifrado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.725;exitY=0.94651;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.73438;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA10" target="DA4">
+          <mxGeometry x="-0.11156" relative="1" as="geometry">
+            <mxPoint x="7" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA24" value="&lt;b&gt;FA24&lt;/b&gt; Cuenta y correo&lt;br&gt;(a Messaging)" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA4" target="EA5">
+          <mxGeometry x="0.14286" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA51" value="&lt;b&gt;FA51&lt;/b&gt; Auditoría" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#6B3FA0;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="DA4" target="PA5">
+          <mxGeometry x="-0.09449" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FA11" value="&lt;b&gt;FA11&lt;/b&gt; Registro&lt;br&gt;encadenado" style="edgeStyle=none;rounded=1;arcSize=8;html=1;fontFamily=Arial;fontSize=13;fontColor=#1F2933;labelBackgroundColor=#FFFFFF;strokeColor=#8A6D1F;strokeWidth=1.5;endArrow=block;endFill=1;endSize=6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.525;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="PA5" target="DA3">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda" value="&lt;b&gt;Notación.&lt;/b&gt; EA entidad externa · PA proceso · DA almacén · FA flujo dirigido · BA frontera de confianza (línea roja discontinua). BA1 Internet · BA2 servicio y persistencia o broker · BA3 proveedor de identidad · BA4 entre servicios, con TLS mutuo.&lt;br&gt;El detalle de PA5 y DA3 corresponde a L1-F. Datos completos en flows.csv." style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1440" width="820" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_HTTPS" value="" style="line;strokeWidth=3;html=1;strokeColor=#1F3A5F;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1552" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_HTTPS" value="HTTPS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1546" width="120" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_AMQPS" value="" style="line;strokeWidth=3;html=1;strokeColor=#6B3FA0;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="140" y="1552" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_AMQPS" value="AMQPS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="180" y="1546" width="120" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_SQL/TLS" value="" style="line;strokeWidth=3;html=1;strokeColor=#8A6D1F;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1552" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_SQL/TLS" value="SQL/TLS" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="290" y="1546" width="120" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_Archivo o interno" value="" style="line;strokeWidth=3;html=1;strokeColor=#5B6570;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="374" y="1552" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_Archivo o interno" value="Archivo o interno" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="414" y="1546" width="120" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg_Proveedor" value="" style="line;strokeWidth=3;html=1;strokeColor=#B4540A;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="568" y="1552" width="34" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="lgt_Proveedor" value="Proveedor" style="text;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#1F2933;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="608" y="1546" width="120" height="22" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
