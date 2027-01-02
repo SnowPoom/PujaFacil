@@ -8,7 +8,17 @@ En el segundo bimestre (2B) la aplicación pasa de un monolito a una **SPA Svelt
 
 ## Estado actual
 
-Base del proyecto (hitos J0 y J1, 29/12/2026): esqueleto, contratos, infraestructura local y ayudas comunes. Los contratos, servicios, rutas y pantallas existen como **stubs**: las APIs pendientes responden `501` y las pantallas indican responsable e hito. Aún no hay funcionalidad de negocio en el 2B. La lista exacta se obtiene con `npm run check:pending`.
+El 2B está en desarrollo.
+
+| Área | Disponible |
+|---|---|
+| Infraestructura local | Compose con gateway, TLS interno, una base por servicio, Keycloak y RabbitMQ |
+| Identity | API de registro con documento cifrado, y consulta y edición del perfil propio |
+| Commercial | Esquema, migración y datos ficticios; las rutas aún no están implementadas |
+| SPA | Componentes comunes, navegación, catálogo, panel y formulario de artículos; los datos dependen de APIs pendientes |
+| Diseño | C4, comparativo con el monolito y DFD L0, L1-A y L1-B |
+
+El resto son **stubs**: las APIs pendientes responden `501` y las pantallas indican responsable e hito. La lista exacta se obtiene con `npm run check:pending`.
 
 ## Arquitectura
 
@@ -85,7 +95,6 @@ Para añadir una ruta: elimínala de la lista de `registerPending` de su módulo
 - [Infraestructura local](infra/README.md)
 - [Uso de @pf/server: eventos, outbox y salud](packages/server/README.md)
 - [Recursos de despliegue](docs/architecture/recursos-despliegue.md)
-- [Pendientes de administración](docs/apps/pendientes-administracion.md)
 
 ## Equipo
 
